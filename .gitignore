@@ -1,0 +1,26 @@
+# Rust build output
+/target
+Cargo.lock.bak
+
+# Python reference environments (used only for differential testing)
+/.venv-ref/
+/.venv*/
+venv/
+__pycache__/
+*.pyc
+
+# Upstream lasio checkout (read-only reference, not part of this crate)
+/lasio-upstream/
+
+# Toolchain installer
+/rustup-init.exe
+
+# Local scratch / tooling artefacts
+/scratch/
+/_claude_run*.json
+/_prompt*.md
+
+# Editor files
+.idea/
+.vscode/
+*.swp

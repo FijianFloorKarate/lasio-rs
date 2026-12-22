@@ -1,0 +1,28 @@
+[package]
+name = "lasio-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Rust port of lasio: read and write Log ASCII Standard (LAS 1.2/2.0/3.0) well-log files"
+license = "MIT"
+repository = ""
+readme = "README.md"
+keywords = ["las", "well-log", "geophysics", "petroleum", "lasio"]
+categories = ["parser-implementations", "science"]
+exclude = ["/lasio-upstream", "/scratch", "/.venv-ref", "/rustup-init.exe", "/REPORT.md"]
+
+[lib]
+name = "lasio_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "lasio-rs"
+path = "src/bin/lasio-rs.rs"
+
+[dependencies]
+regex = "1"
+fancy-regex = "0.14"
+encoding_rs = "0.8"
+log = "0.4"
+
+[dev-dependencies]
