@@ -107,19 +107,18 @@ Every remaining difference is a documented, intentional deviation:
 ## Known parity gaps and deviations
 
 - No LAS 3.0 writing (lasio doesn't write it either).
-- No Excel export.
-- `df()` returns a small column-store struct, not pandas.
-- Reading from URLs isn't supported.
-- Encoding autodetection is a heuristic:
-  - BOM, then strict UTF-8, then ASCII, otherwise ISO-8859-1/cp1252, plus
-    UTF-16 detection without a BOM.
-  - It doesn't do chardet's statistical detection. Files in other legacy
-    codepages may be guessed as ISO-8859-1.
+- `df()` returns a small column-store struct, not pandas (`to_polars()` with
+  the `polars` feature).
+- Excel export, URL reading and polars conversion are optional cargo features
+  (`excel`, `url` / `url-tls`, `polars`), all off by default.
+- Encoding autodetection: BOM, BOM-less UTF-16, ASCII and strict UTF-8 first,
+  then `chardetng` with a Western-codec tie-break for sparse high bytes. It is
+  not chardet, so rare files may be named differently.
+- Text wrapping splits at hyphens like Python `textwrap` (CPython 3.15 rules).
+- Output newlines default to `\n`; `WriteOptions::newline("\r\n")` gives CRLF.
+- Unknown string keys in a custom policy list are ignored (logged).
 - The fast engine reads exactly to the section end, without lasio's
   `max_rows` off-by-one.
-- `textwrap` doesn't split on hyphens.
-- Output newlines are always `\n`.
-- Unknown keys in a custom policy list are an error.
 - `set_data(truncate=true)` works as documented. lasio's implementation
   ignores it.
 - In `test_read_incorrect_shape`, lasio surfaces numpy's `ValueError`.

@@ -468,13 +468,28 @@ fn general_format(a: f64, p: usize, alt: bool) -> String {
     }
 }
 
+fn wordsep_re() -> &'static fancy_regex::Regex {
+    static RE: std::sync::OnceLock<fancy_regex::Regex> = std::sync::OnceLock::new();
+    RE.get_or_init(|| {
+        let ws = r"[\t\n\x0b\x0c\r ]";
+        let nws = r"[^\t\n\x0b\x0c\r ]";
+        let wp = r#"[\w!"'&.,?]"#;
+        let lt = r"[^\d\W]";
+        let pat = format!(
+            r"({ws}+|(?<={wp})-{{2,}}(?=\w)|{nws}+?(?:-(?:(?<={lt}{{2}}-)|(?<={lt}-{lt}-))(?={lt}-?{lt})|(?={ws}|\z)|(?<={wp})(?=-{{2,}}\w)))"
+        );
+        fancy_regex::Regex::new(&pat).expect("valid wordsep regex")
+    })
+}
+
 /// Wrap a line of text the way `textwrap.TextWrapper(width=width).wrap()`
 /// does for LAS data rows: whitespace is preserved inside a line, dropped at
 /// line breaks (except leading whitespace of the first line), and words longer
 /// than `width` are split.
 ///
-/// Difference from Python: hyphenated alphabetic words are not split at the
-/// hyphen (`break_on_hyphens`); LAS numeric data never triggers that rule.
+/// Words are broken after hyphens exactly as `break_on_hyphens=True` (the
+/// default) does, using CPython's `wordsep_re`, and long words are broken at a
+/// hyphen when one is available (CPython 3.15 `_handle_long_word`).
 pub fn wrap_text(text: &str, width: usize) -> Vec<String> {
     // _munge_whitespace: expand tabs (tabsize 8) and turn other whitespace
     // into spaces.
@@ -495,23 +510,20 @@ pub fn wrap_text(text: &str, width: usize) -> Vec<String> {
             col += 1;
         }
     }
-    // Split into alternating whitespace / non-whitespace chunks.
+    // TextWrapper._split with break_on_hyphens=True (CPython's `wordsep_re`).
     let mut chunks: Vec<String> = Vec::new();
-    let mut cur = String::new();
-    let mut cur_ws: Option<bool> = None;
-    for c in munged.chars() {
-        let ws = c == ' ';
-        if cur_ws == Some(ws) || cur_ws.is_none() {
-            cur.push(c);
-        } else {
-            chunks.push(std::mem::take(&mut cur));
-            cur.push(c);
+    let mut last = 0usize;
+    for m in wordsep_re().find_iter(&munged).flatten() {
+        if m.start() > last {
+            chunks.push(munged[last..m.start()].to_string());
         }
-        cur_ws = Some(ws);
+        chunks.push(m.as_str().to_string());
+        last = m.end();
     }
-    if !cur.is_empty() {
-        chunks.push(cur);
+    if last < munged.len() {
+        chunks.push(munged[last..].to_string());
     }
+    chunks.retain(|c| !c.is_empty());
     chunks.reverse();
     let width = width.max(1);
     let mut lines: Vec<String> = Vec::new();
@@ -530,15 +542,34 @@ pub fn wrap_text(text: &str, width: usize) -> Vec<String> {
                 break;
             }
         }
-        if let Some(chunk) = chunks.last() {
-            if py_len(chunk) > width {
-                // _handle_long_word with break_long_words=True
-                let space_left = if width > cur_len { width - cur_len } else { 1 };
-                let chunk = chunks.pop().unwrap();
-                let head: String = chunk.chars().take(space_left).collect();
-                let tail: String = chunk.chars().skip(space_left).collect();
-                cur_line.push(head);
-                chunks.push(tail);
+        if let Some(chunk) = chunks.pop_if(|c| py_len(c) > width) {
+            // _handle_long_word with break_long_words=True,
+            // break_on_hyphens=True (CPython 3.15 semantics).
+            let space_left = if width < 1 {
+                1
+            } else {
+                width.saturating_sub(cur_len)
+            };
+            if space_left > 0 {
+                let cs: Vec<char> = chunk.chars().collect();
+                let mut end = space_left;
+                if cs.len() > space_left {
+                    // break after the last hyphen within the first
+                    // `space_left` chars, but only if there are
+                    // non-hyphens before it
+                    if let Some(h) = cs[..space_left].iter().rposition(|c| *c == '-') {
+                        if h > 0 && cs[..h].iter().any(|c| *c != '-') {
+                            end = h + 1;
+                        }
+                    }
+                }
+                let end = end.min(cs.len());
+                cur_line.push(cs[..end].iter().collect());
+                chunks.push(cs[end..].iter().collect());
+            } else if cur_line.is_empty() {
+                cur_line.push(chunk);
+            } else {
+                chunks.push(chunk);
             }
         }
         if cur_line.last().map(|c| c.trim().is_empty()) == Some(true) {
@@ -616,5 +647,771 @@ mod tests {
         assert_eq!(wrap_text(s, 79), vec![s.to_string()]);
         let long = " 1 2 3 4 5";
         assert_eq!(wrap_text(long, 4), vec![" 1 2", "3 4", "5"]);
+    }
+
+    #[test]
+    fn wrap_breaks_on_hyphens_like_textwrap() {
+        // Generated by scratch/gm72_gen_wrap.py from Python 3.15 textwrap.TextWrapper.
+        const CASES: &[(&str, usize, &[&str])] = &[
+            (
+                " 1.0 ABC-DEF-GHI 2.0 well-known-thing",
+                1,
+                &[
+                    "1", ".", "0", "A", "B", "C", "-", "D", "E", "F", "-", "G", "H", "I", "2", ".",
+                    "0", "w", "e", "l", "l", "-", "k", "n", "o", "w", "n", "-", "t", "h", "i", "n",
+                    "g",
+                ],
+            ),
+            (
+                " 1.0 ABC-DEF-GHI 2.0 well-known-thing",
+                2,
+                &[
+                    " 1", ".0", "AB", "C-", "DE", "F-", "GH", "I", "2.", "0", "we", "ll", "-k",
+                    "no", "wn", "-t", "hi", "ng",
+                ],
+            ),
+            (
+                " 1.0 ABC-DEF-GHI 2.0 well-known-thing",
+                3,
+                &[
+                    "1.0", "ABC", "-DE", "F-", "GHI", "2.0", "wel", "l-k", "now", "n-t", "hin", "g",
+                ],
+            ),
+            (
+                " 1.0 ABC-DEF-GHI 2.0 well-known-thing",
+                4,
+                &[
+                    " 1.0", "ABC-", "DEF-", "GHI", "2.0", "well", "-kno", "wn-t", "hing",
+                ],
+            ),
+            (
+                " 1.0 ABC-DEF-GHI 2.0 well-known-thing",
+                5,
+                &[
+                    " 1.0", "ABC-", "DEF-", "GHI", "2.0", "well-", "known", "-", "thing",
+                ],
+            ),
+            (
+                " 1.0 ABC-DEF-GHI 2.0 well-known-thing",
+                7,
+                &[" 1.0", "ABC-", "DEF-GHI", "2.0", "well-", "known-", "thing"],
+            ),
+            (
+                " 1.0 ABC-DEF-GHI 2.0 well-known-thing",
+                10,
+                &[" 1.0 ABC-", "DEF-GHI", "2.0 well-", "known-", "thing"],
+            ),
+            (
+                " 1.0 ABC-DEF-GHI 2.0 well-known-thing",
+                16,
+                &[" 1.0 ABC-DEF-GHI", "2.0 well-known-", "thing"],
+            ),
+            (
+                " 1.0 ABC-DEF-GHI 2.0 well-known-thing",
+                79,
+                &[" 1.0 ABC-DEF-GHI 2.0 well-known-thing"],
+            ),
+            (
+                "foo-bar-baz-qux",
+                1,
+                &[
+                    "f", "o", "o", "-", "b", "a", "r", "-", "b", "a", "z", "-", "q", "u", "x",
+                ],
+            ),
+            (
+                "foo-bar-baz-qux",
+                2,
+                &["fo", "o-", "ba", "r-", "ba", "z-", "qu", "x"],
+            ),
+            ("foo-bar-baz-qux", 3, &["foo", "-ba", "r-b", "az-", "qux"]),
+            ("foo-bar-baz-qux", 4, &["foo-", "bar-", "baz-", "qux"]),
+            ("foo-bar-baz-qux", 5, &["foo-", "bar-", "baz-", "qux"]),
+            ("foo-bar-baz-qux", 7, &["foo-", "bar-", "baz-qux"]),
+            ("foo-bar-baz-qux", 10, &["foo-bar-", "baz-qux"]),
+            ("foo-bar-baz-qux", 16, &["foo-bar-baz-qux"]),
+            ("foo-bar-baz-qux", 79, &["foo-bar-baz-qux"]),
+            (
+                "a--b--c dd-ee",
+                1,
+                &["a", "-", "-", "b", "-", "-", "c", "d", "d", "-", "e", "e"],
+            ),
+            (
+                "a--b--c dd-ee",
+                2,
+                &["a", "--", "b", "--", "c", "dd", "-", "ee"],
+            ),
+            ("a--b--c dd-ee", 3, &["a--", "b--", "c", "dd-", "ee"]),
+            ("a--b--c dd-ee", 4, &["a--b", "--c", "dd-", "ee"]),
+            ("a--b--c dd-ee", 5, &["a--b", "--c", "dd-ee"]),
+            ("a--b--c dd-ee", 7, &["a--b--c", "dd-ee"]),
+            ("a--b--c dd-ee", 10, &["a--b--c", "dd-ee"]),
+            ("a--b--c dd-ee", 16, &["a--b--c dd-ee"]),
+            ("a--b--c dd-ee", 79, &["a--b--c dd-ee"]),
+            (
+                "x-1 y-z 12-34 ab-cd",
+                1,
+                &[
+                    "x", "-", "1", "y", "-", "z", "1", "2", "-", "3", "4", "a", "b", "-", "c", "d",
+                ],
+            ),
+            (
+                "x-1 y-z 12-34 ab-cd",
+                2,
+                &["x-", "1", "y-", "z", "12", "-3", "4", "ab", "-", "cd"],
+            ),
+            (
+                "x-1 y-z 12-34 ab-cd",
+                3,
+                &["x-1", "y-z", "12-", "34", "ab-", "cd"],
+            ),
+            (
+                "x-1 y-z 12-34 ab-cd",
+                4,
+                &["x-1", "y-z", "12-", "34", "ab-", "cd"],
+            ),
+            ("x-1 y-z 12-34 ab-cd", 5, &["x-1", "y-z", "12-34", "ab-cd"]),
+            ("x-1 y-z 12-34 ab-cd", 7, &["x-1 y-z", "12-34", "ab-cd"]),
+            ("x-1 y-z 12-34 ab-cd", 10, &["x-1 y-z", "12-34 ab-", "cd"]),
+            ("x-1 y-z 12-34 ab-cd", 16, &["x-1 y-z 12-34", "ab-cd"]),
+            ("x-1 y-z 12-34 ab-cd", 79, &["x-1 y-z 12-34 ab-cd"]),
+            (
+                "-- --- ---- a-",
+                1,
+                &["-", "-", "-", "-", "-", "-", "-", "-", "-", "a", "-"],
+            ),
+            ("-- --- ---- a-", 2, &["--", "--", "-", "--", "--", "a-"]),
+            ("-- --- ---- a-", 3, &["--", "---", "---", "-", "a-"]),
+            ("-- --- ---- a-", 4, &["--", "---", "----", "a-"]),
+            ("-- --- ---- a-", 5, &["--", "---", "----", "a-"]),
+            ("-- --- ---- a-", 7, &["-- ---", "---- a-"]),
+            ("-- --- ---- a-", 10, &["-- ---", "---- a-"]),
+            ("-- --- ---- a-", 16, &["-- --- ---- a-"]),
+            ("-- --- ---- a-", 79, &["-- --- ---- a-"]),
+            (
+                "abcdefghij-klmnopqrstuvwxyz",
+                1,
+                &[
+                    "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "-", "k", "l", "m", "n", "o",
+                    "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+                ],
+            ),
+            (
+                "abcdefghij-klmnopqrstuvwxyz",
+                2,
+                &[
+                    "ab", "cd", "ef", "gh", "ij", "-k", "lm", "no", "pq", "rs", "tu", "vw", "xy",
+                    "z",
+                ],
+            ),
+            (
+                "abcdefghij-klmnopqrstuvwxyz",
+                3,
+                &[
+                    "abc", "def", "ghi", "j-k", "lmn", "opq", "rst", "uvw", "xyz",
+                ],
+            ),
+            (
+                "abcdefghij-klmnopqrstuvwxyz",
+                4,
+                &["abcd", "efgh", "ij-k", "lmno", "pqrs", "tuvw", "xyz"],
+            ),
+            (
+                "abcdefghij-klmnopqrstuvwxyz",
+                5,
+                &["abcde", "fghij", "-klmn", "opqrs", "tuvwx", "yz"],
+            ),
+            (
+                "abcdefghij-klmnopqrstuvwxyz",
+                7,
+                &["abcdefg", "hij-klm", "nopqrst", "uvwxyz"],
+            ),
+            (
+                "abcdefghij-klmnopqrstuvwxyz",
+                10,
+                &["abcdefghij", "-klmnopqrs", "tuvwxyz"],
+            ),
+            (
+                "abcdefghij-klmnopqrstuvwxyz",
+                16,
+                &["abcdefghij-", "klmnopqrstuvwxyz"],
+            ),
+            (
+                "abcdefghij-klmnopqrstuvwxyz",
+                79,
+                &["abcdefghij-klmnopqrstuvwxyz"],
+            ),
+            (
+                "---abcdefghijklmnop",
+                1,
+                &[
+                    "-", "-", "-", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
+                    "n", "o", "p",
+                ],
+            ),
+            (
+                "---abcdefghijklmnop",
+                2,
+                &["--", "-a", "bc", "de", "fg", "hi", "jk", "lm", "no", "p"],
+            ),
+            (
+                "---abcdefghijklmnop",
+                3,
+                &["---", "abc", "def", "ghi", "jkl", "mno", "p"],
+            ),
+            (
+                "---abcdefghijklmnop",
+                4,
+                &["---a", "bcde", "fghi", "jklm", "nop"],
+            ),
+            (
+                "---abcdefghijklmnop",
+                5,
+                &["---ab", "cdefg", "hijkl", "mnop"],
+            ),
+            ("---abcdefghijklmnop", 7, &["---abcd", "efghijk", "lmnop"]),
+            ("---abcdefghijklmnop", 10, &["---abcdefg", "hijklmnop"]),
+            ("---abcdefghijklmnop", 16, &["---abcdefghijklm", "nop"]),
+            ("---abcdefghijklmnop", 79, &["---abcdefghijklmnop"]),
+            (
+                "ab-cd-ef-gh-ij-kl-mn-op",
+                1,
+                &[
+                    "a", "b", "-", "c", "d", "-", "e", "f", "-", "g", "h", "-", "i", "j", "-", "k",
+                    "l", "-", "m", "n", "-", "o", "p",
+                ],
+            ),
+            (
+                "ab-cd-ef-gh-ij-kl-mn-op",
+                2,
+                &[
+                    "ab", "-c", "d-", "ef", "-g", "h-", "ij", "-k", "l-", "mn", "-", "op",
+                ],
+            ),
+            (
+                "ab-cd-ef-gh-ij-kl-mn-op",
+                3,
+                &["ab-", "cd-", "ef-", "gh-", "ij-", "kl-", "mn-", "op"],
+            ),
+            (
+                "ab-cd-ef-gh-ij-kl-mn-op",
+                4,
+                &["ab-", "cd-", "ef-", "gh-", "ij-", "kl-", "mn-", "op"],
+            ),
+            (
+                "ab-cd-ef-gh-ij-kl-mn-op",
+                5,
+                &["ab-", "cd-", "ef-", "gh-", "ij-", "kl-", "mn-op"],
+            ),
+            (
+                "ab-cd-ef-gh-ij-kl-mn-op",
+                7,
+                &["ab-cd-", "ef-gh-", "ij-kl-", "mn-op"],
+            ),
+            (
+                "ab-cd-ef-gh-ij-kl-mn-op",
+                10,
+                &["ab-cd-ef-", "gh-ij-kl-", "mn-op"],
+            ),
+            (
+                "ab-cd-ef-gh-ij-kl-mn-op",
+                16,
+                &["ab-cd-ef-gh-ij-", "kl-mn-op"],
+            ),
+            ("ab-cd-ef-gh-ij-kl-mn-op", 79, &["ab-cd-ef-gh-ij-kl-mn-op"]),
+            (
+                " 12.5 sandstone-shale-limestone 3.4 -999.25 4.4",
+                1,
+                &[
+                    "1", "2", ".", "5", "s", "a", "n", "d", "s", "t", "o", "n", "e", "-", "s", "h",
+                    "a", "l", "e", "-", "l", "i", "m", "e", "s", "t", "o", "n", "e", "3", ".", "4",
+                    "-", "9", "9", "9", ".", "2", "5", "4", ".", "4",
+                ],
+            ),
+            (
+                " 12.5 sandstone-shale-limestone 3.4 -999.25 4.4",
+                2,
+                &[
+                    " 1", "2.", "5", "sa", "nd", "st", "on", "e-", "sh", "al", "e-", "li", "me",
+                    "st", "on", "e", "3.", "4", "-9", "99", ".2", "5", "4.", "4",
+                ],
+            ),
+            (
+                " 12.5 sandstone-shale-limestone 3.4 -999.25 4.4",
+                3,
+                &[
+                    " 12", ".5", "san", "dst", "one", "-sh", "ale", "-li", "mes", "ton", "e",
+                    "3.4", "-99", "9.2", "5", "4.4",
+                ],
+            ),
+            (
+                " 12.5 sandstone-shale-limestone 3.4 -999.25 4.4",
+                4,
+                &[
+                    "12.5", "sand", "ston", "e-sh", "ale-", "lime", "ston", "e", "3.4", "-999",
+                    ".25", "4.4",
+                ],
+            ),
+            (
+                " 12.5 sandstone-shale-limestone 3.4 -999.25 4.4",
+                5,
+                &[
+                    " 12.5", "sands", "tone-", "shale", "-lime", "stone", "3.4 -", "999.2", "5 4.4",
+                ],
+            ),
+            (
+                " 12.5 sandstone-shale-limestone 3.4 -999.25 4.4",
+                7,
+                &[
+                    " 12.5 s", "andston", "e-", "shale-l", "imeston", "e 3.4", "-999.25", "4.4",
+                ],
+            ),
+            (
+                " 12.5 sandstone-shale-limestone 3.4 -999.25 4.4",
+                10,
+                &[
+                    " 12.5",
+                    "sandstone-",
+                    "shale-",
+                    "limestone",
+                    "3.4",
+                    "-999.25",
+                    "4.4",
+                ],
+            ),
+            (
+                " 12.5 sandstone-shale-limestone 3.4 -999.25 4.4",
+                16,
+                &[" 12.5 sandstone-", "shale-limestone", "3.4 -999.25 4.4"],
+            ),
+            (
+                " 12.5 sandstone-shale-limestone 3.4 -999.25 4.4",
+                79,
+                &[" 12.5 sandstone-shale-limestone 3.4 -999.25 4.4"],
+            ),
+            (
+                "word--another-word",
+                1,
+                &[
+                    "w", "o", "r", "d", "-", "-", "a", "n", "o", "t", "h", "e", "r", "-", "w", "o",
+                    "r", "d",
+                ],
+            ),
+            (
+                "word--another-word",
+                2,
+                &["wo", "rd", "--", "an", "ot", "he", "r-", "wo", "rd"],
+            ),
+            (
+                "word--another-word",
+                3,
+                &["wor", "d--", "ano", "the", "r-w", "ord"],
+            ),
+            (
+                "word--another-word",
+                4,
+                &["word", "--an", "othe", "r-", "word"],
+            ),
+            ("word--another-word", 5, &["word", "--ano", "ther-", "word"]),
+            ("word--another-word", 7, &["word--a", "nother-", "word"]),
+            ("word--another-word", 10, &["word--", "another-", "word"]),
+            ("word--another-word", 16, &["word--another-", "word"]),
+            ("word--another-word", 79, &["word--another-word"]),
+            (
+                "e-mail self-aware 1-2-3-4-5",
+                1,
+                &[
+                    "e", "-", "m", "a", "i", "l", "s", "e", "l", "f", "-", "a", "w", "a", "r", "e",
+                    "1", "-", "2", "-", "3", "-", "4", "-", "5",
+                ],
+            ),
+            (
+                "e-mail self-aware 1-2-3-4-5",
+                2,
+                &[
+                    "e-", "ma", "il", "se", "lf", "-a", "wa", "re", "1-", "2-", "3-", "4-", "5",
+                ],
+            ),
+            (
+                "e-mail self-aware 1-2-3-4-5",
+                3,
+                &[
+                    "e-", "mai", "l s", "elf", "-aw", "are", "1-", "2-", "3-", "4-5",
+                ],
+            ),
+            (
+                "e-mail self-aware 1-2-3-4-5",
+                4,
+                &["e-", "mail", "self", "-awa", "re 1", "-2-", "3-4-", "5"],
+            ),
+            (
+                "e-mail self-aware 1-2-3-4-5",
+                5,
+                &["e-", "mail", "self-", "aware", "1-2-", "3-4-5"],
+            ),
+            (
+                "e-mail self-aware 1-2-3-4-5",
+                7,
+                &["e-mail", "self-", "aware 1", "-2-3-4-", "5"],
+            ),
+            (
+                "e-mail self-aware 1-2-3-4-5",
+                10,
+                &["e-mail", "self-aware", "1-2-3-4-5"],
+            ),
+            (
+                "e-mail self-aware 1-2-3-4-5",
+                16,
+                &["e-mail self-", "aware 1-2-3-4-5"],
+            ),
+            (
+                "e-mail self-aware 1-2-3-4-5",
+                79,
+                &["e-mail self-aware 1-2-3-4-5"],
+            ),
+            (
+                "caf\u{e9}-cr\u{e8}me-br\u{fb}l\u{e9}e long-long-long",
+                1,
+                &[
+                    "c", "a", "f", "\u{e9}", "-", "c", "r", "\u{e8}", "m", "e", "-", "b", "r",
+                    "\u{fb}", "l", "\u{e9}", "e", "l", "o", "n", "g", "-", "l", "o", "n", "g", "-",
+                    "l", "o", "n", "g",
+                ],
+            ),
+            (
+                "caf\u{e9}-cr\u{e8}me-br\u{fb}l\u{e9}e long-long-long",
+                2,
+                &[
+                    "ca", "f\u{e9}", "-c", "r\u{e8}", "me", "-b", "r\u{fb}", "l\u{e9}", "e", "lo",
+                    "ng", "-l", "on", "g-", "lo", "ng",
+                ],
+            ),
+            (
+                "caf\u{e9}-cr\u{e8}me-br\u{fb}l\u{e9}e long-long-long",
+                3,
+                &[
+                    "caf", "\u{e9}-c", "r\u{e8}m", "e-b", "r\u{fb}l", "\u{e9}e", "lon", "g-l",
+                    "ong", "-lo", "ng",
+                ],
+            ),
+            (
+                "caf\u{e9}-cr\u{e8}me-br\u{fb}l\u{e9}e long-long-long",
+                4,
+                &[
+                    "caf\u{e9}",
+                    "-cr\u{e8}",
+                    "me-b",
+                    "r\u{fb}l\u{e9}",
+                    "e lo",
+                    "ng-l",
+                    "ong-",
+                    "long",
+                ],
+            ),
+            (
+                "caf\u{e9}-cr\u{e8}me-br\u{fb}l\u{e9}e long-long-long",
+                5,
+                &[
+                    "caf\u{e9}-",
+                    "cr\u{e8}me",
+                    "-br\u{fb}l",
+                    "\u{e9}e",
+                    "long-",
+                    "long-",
+                    "long",
+                ],
+            ),
+            (
+                "caf\u{e9}-cr\u{e8}me-br\u{fb}l\u{e9}e long-long-long",
+                7,
+                &[
+                    "caf\u{e9}-",
+                    "cr\u{e8}me-",
+                    "br\u{fb}l\u{e9}e",
+                    "long-",
+                    "long-",
+                    "long",
+                ],
+            ),
+            (
+                "caf\u{e9}-cr\u{e8}me-br\u{fb}l\u{e9}e long-long-long",
+                10,
+                &[
+                    "caf\u{e9}-",
+                    "cr\u{e8}me-",
+                    "br\u{fb}l\u{e9}e",
+                    "long-long-",
+                    "long",
+                ],
+            ),
+            (
+                "caf\u{e9}-cr\u{e8}me-br\u{fb}l\u{e9}e long-long-long",
+                16,
+                &[
+                    "caf\u{e9}-cr\u{e8}me-",
+                    "br\u{fb}l\u{e9}e long-",
+                    "long-long",
+                ],
+            ),
+            (
+                "caf\u{e9}-cr\u{e8}me-br\u{fb}l\u{e9}e long-long-long",
+                79,
+                &["caf\u{e9}-cr\u{e8}me-br\u{fb}l\u{e9}e long-long-long"],
+            ),
+            (
+                "\tleading-tab trailing-tab\t",
+                1,
+                &[
+                    "l", "e", "a", "d", "i", "n", "g", "-", "t", "a", "b", "t", "r", "a", "i", "l",
+                    "i", "n", "g", "-", "t", "a", "b",
+                ],
+            ),
+            (
+                "\tleading-tab trailing-tab\t",
+                2,
+                &[
+                    "le", "ad", "in", "g-", "ta", "b", "tr", "ai", "li", "ng", "-t", "ab",
+                ],
+            ),
+            (
+                "\tleading-tab trailing-tab\t",
+                3,
+                &["  l", "ead", "ing", "-", "tab", "tra", "ili", "ng-", "tab"],
+            ),
+            (
+                "\tleading-tab trailing-tab\t",
+                4,
+                &["lead", "ing-", "tab", "trai", "ling", "-tab"],
+            ),
+            (
+                "\tleading-tab trailing-tab\t",
+                5,
+                &["   le", "ading", "-tab", "trail", "ing-", "tab"],
+            ),
+            (
+                "\tleading-tab trailing-tab\t",
+                7,
+                &[" leadin", "g-tab t", "railing", "-tab"],
+            ),
+            (
+                "\tleading-tab trailing-tab\t",
+                10,
+                &["leading-", "tab", "trailing-", "tab"],
+            ),
+            (
+                "\tleading-tab trailing-tab\t",
+                16,
+                &["        leading-", "tab trailing-tab"],
+            ),
+            (
+                "\tleading-tab trailing-tab\t",
+                79,
+                &["        leading-tab trailing-tab"],
+            ),
+            ("a-b", 1, &["a", "-", "b"]),
+            ("a-b", 2, &["a-", "b"]),
+            ("a-b", 3, &["a-b"]),
+            ("a-b", 4, &["a-b"]),
+            ("a-b", 5, &["a-b"]),
+            ("a-b", 7, &["a-b"]),
+            ("a-b", 10, &["a-b"]),
+            ("a-b", 16, &["a-b"]),
+            ("a-b", 79, &["a-b"]),
+            (
+                "aaaa-bbbb-cccc-dddd-eeee",
+                1,
+                &[
+                    "a", "a", "a", "a", "-", "b", "b", "b", "b", "-", "c", "c", "c", "c", "-", "d",
+                    "d", "d", "d", "-", "e", "e", "e", "e",
+                ],
+            ),
+            (
+                "aaaa-bbbb-cccc-dddd-eeee",
+                2,
+                &[
+                    "aa", "aa", "-b", "bb", "b-", "cc", "cc", "-d", "dd", "d-", "ee", "ee",
+                ],
+            ),
+            (
+                "aaaa-bbbb-cccc-dddd-eeee",
+                3,
+                &["aaa", "a-b", "bbb", "-cc", "cc-", "ddd", "d-e", "eee"],
+            ),
+            (
+                "aaaa-bbbb-cccc-dddd-eeee",
+                4,
+                &["aaaa", "-bbb", "b-cc", "cc-d", "ddd-", "eeee"],
+            ),
+            (
+                "aaaa-bbbb-cccc-dddd-eeee",
+                5,
+                &["aaaa-", "bbbb-", "cccc-", "dddd-", "eeee"],
+            ),
+            (
+                "aaaa-bbbb-cccc-dddd-eeee",
+                7,
+                &["aaaa-", "bbbb-", "cccc-", "dddd-", "eeee"],
+            ),
+            (
+                "aaaa-bbbb-cccc-dddd-eeee",
+                10,
+                &["aaaa-bbbb-", "cccc-dddd-", "eeee"],
+            ),
+            (
+                "aaaa-bbbb-cccc-dddd-eeee",
+                16,
+                &["aaaa-bbbb-cccc-", "dddd-eeee"],
+            ),
+            (
+                "aaaa-bbbb-cccc-dddd-eeee",
+                79,
+                &["aaaa-bbbb-cccc-dddd-eeee"],
+            ),
+            (
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+                1,
+                &[
+                    "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x",
+                    "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "-", "y",
+                    "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y",
+                    "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y", "y",
+                ],
+            ),
+            (
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+                2,
+                &[
+                    "xx", "xx", "xx", "xx", "xx", "xx", "xx", "xx", "xx", "xx", "xx", "xx", "xx",
+                    "xx", "xx", "-y", "yy", "yy", "yy", "yy", "yy", "yy", "yy", "yy", "yy", "yy",
+                    "yy", "yy", "yy", "yy", "y",
+                ],
+            ),
+            (
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+                3,
+                &[
+                    "xxx", "xxx", "xxx", "xxx", "xxx", "xxx", "xxx", "xxx", "xxx", "xxx", "-yy",
+                    "yyy", "yyy", "yyy", "yyy", "yyy", "yyy", "yyy", "yyy", "yyy", "y",
+                ],
+            ),
+            (
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+                4,
+                &[
+                    "xxxx", "xxxx", "xxxx", "xxxx", "xxxx", "xxxx", "xxxx", "xx-y", "yyyy", "yyyy",
+                    "yyyy", "yyyy", "yyyy", "yyyy", "yyyy", "y",
+                ],
+            ),
+            (
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+                5,
+                &[
+                    "xxxxx", "xxxxx", "xxxxx", "xxxxx", "xxxxx", "xxxxx", "-yyyy", "yyyyy",
+                    "yyyyy", "yyyyy", "yyyyy", "yyyyy", "y",
+                ],
+            ),
+            (
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+                7,
+                &[
+                    "xxxxxxx", "xxxxxxx", "xxxxxxx", "xxxxxxx", "xx-yyyy", "yyyyyyy", "yyyyyyy",
+                    "yyyyyyy", "yyyyy",
+                ],
+            ),
+            (
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+                10,
+                &[
+                    "xxxxxxxxxx",
+                    "xxxxxxxxxx",
+                    "xxxxxxxxxx",
+                    "-yyyyyyyyy",
+                    "yyyyyyyyyy",
+                    "yyyyyyyyyy",
+                    "y",
+                ],
+            ),
+            (
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+                16,
+                &[
+                    "xxxxxxxxxxxxxxxx",
+                    "xxxxxxxxxxxxxx-y",
+                    "yyyyyyyyyyyyyyyy",
+                    "yyyyyyyyyyyyy",
+                ],
+            ),
+            (
+                "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+                79,
+                &["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"],
+            ),
+            (
+                "1.0-2.0-3.0 -4.0",
+                1,
+                &[
+                    "1", ".", "0", "-", "2", ".", "0", "-", "3", ".", "0", "-", "4", ".", "0",
+                ],
+            ),
+            (
+                "1.0-2.0-3.0 -4.0",
+                2,
+                &["1.", "0-", "2.", "0-", "3.", "0", "-4", ".0"],
+            ),
+            (
+                "1.0-2.0-3.0 -4.0",
+                3,
+                &["1.0", "-2.", "0-", "3.0", "-4.", "0"],
+            ),
+            ("1.0-2.0-3.0 -4.0", 4, &["1.0-", "2.0-", "3.0", "-4.0"]),
+            ("1.0-2.0-3.0 -4.0", 5, &["1.0-", "2.0-", "3.0", "-4.0"]),
+            ("1.0-2.0-3.0 -4.0", 7, &["1.0-", "2.0-3.0", "-4.0"]),
+            ("1.0-2.0-3.0 -4.0", 10, &["1.0-2.0-", "3.0 -4.0"]),
+            ("1.0-2.0-3.0 -4.0", 16, &["1.0-2.0-3.0 -4.0"]),
+            ("1.0-2.0-3.0 -4.0", 79, &["1.0-2.0-3.0 -4.0"]),
+            (
+                "ab-c-d-e-f",
+                1,
+                &["a", "b", "-", "c", "-", "d", "-", "e", "-", "f"],
+            ),
+            ("ab-c-d-e-f", 2, &["ab", "-", "c-", "d-", "e-", "f"]),
+            ("ab-c-d-e-f", 3, &["ab-", "c-", "d-", "e-f"]),
+            ("ab-c-d-e-f", 4, &["ab-", "c-d-", "e-f"]),
+            ("ab-c-d-e-f", 5, &["ab-c-", "d-e-f"]),
+            ("ab-c-d-e-f", 7, &["ab-c-d-", "e-f"]),
+            ("ab-c-d-e-f", 10, &["ab-c-d-e-f"]),
+            ("ab-c-d-e-f", 16, &["ab-c-d-e-f"]),
+            ("ab-c-d-e-f", 79, &["ab-c-d-e-f"]),
+            (
+                "a-b-c-d-e-f-g",
+                1,
+                &[
+                    "a", "-", "b", "-", "c", "-", "d", "-", "e", "-", "f", "-", "g",
+                ],
+            ),
+            (
+                "a-b-c-d-e-f-g",
+                2,
+                &["a-", "b-", "c-", "d-", "e-", "f-", "g"],
+            ),
+            ("a-b-c-d-e-f-g", 3, &["a-", "b-", "c-", "d-", "e-", "f-g"]),
+            ("a-b-c-d-e-f-g", 4, &["a-b-", "c-d-", "e-", "f-g"]),
+            ("a-b-c-d-e-f-g", 5, &["a-b-", "c-d-", "e-f-g"]),
+            ("a-b-c-d-e-f-g", 7, &["a-b-c-", "d-e-f-g"]),
+            ("a-b-c-d-e-f-g", 10, &["a-b-c-d-e-", "f-g"]),
+            ("a-b-c-d-e-f-g", 16, &["a-b-c-d-e-f-g"]),
+            ("a-b-c-d-e-f-g", 79, &["a-b-c-d-e-f-g"]),
+        ];
+        for (text, width, expected) in CASES {
+            let got = wrap_text(text, *width);
+            let want: Vec<String> = expected.iter().map(|s| s.to_string()).collect();
+            assert_eq!(got, want, "text={text:?} width={width}");
+        }
+    }
+
+    #[test]
+    fn wrap_hyphen_examples() {
+        assert_eq!(wrap_text("foo-bar-baz", 8), vec!["foo-bar-", "baz"]);
+        // hyphen between non-letters is not a break point
+        assert_eq!(wrap_text("1-2 3", 3), vec!["1-2", "3"]);
     }
 }

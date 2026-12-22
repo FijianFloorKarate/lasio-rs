@@ -31,6 +31,8 @@ pub mod dataframe;
 pub mod defaults;
 pub mod encoding;
 pub mod error;
+#[cfg(feature = "excel")]
+pub mod excel;
 pub mod items;
 pub mod json;
 pub mod las;
@@ -56,6 +58,13 @@ pub const LASIO_VERSION: &str = "0.34";
 
 /// This crate's version.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
+/// Read a LAS file from a URL (`lasio.read("http://...")`). Requires the
+/// `url` cargo feature.
+#[cfg(feature = "url")]
+pub fn read_url(url: &str) -> Result<LasFile> {
+    LasFile::read_url(url)
+}
 
 /// Read a LAS file from disk with default options (`lasio.read(path)`).
 pub fn read<P: AsRef<std::path::Path>>(path: P) -> Result<LasFile> {

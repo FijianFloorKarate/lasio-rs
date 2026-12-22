@@ -420,8 +420,37 @@ impl LasFile {
     }
 
     /// Read a LAS file from disk.
+    ///
+    /// With the `url` cargo feature, a path that starts with `http://` or
+    /// `https://` is fetched over HTTP instead (lasio does the same for
+    /// strings starting with `http`); see [`LasFile::read_url`].
     pub fn read_with<P: AsRef<Path>>(path: P, opts: &ReadOptions) -> Result<LasFile> {
+        #[cfg(feature = "url")]
+        if let Some(s) = path.as_ref().to_str() {
+            if s.starts_with("http://") || s.starts_with("https://") {
+                return Self::read_url_with(s, opts);
+            }
+        }
         let bytes = std::fs::read(path.as_ref())?;
+        Self::from_bytes(&bytes, opts)
+    }
+
+    /// Read a LAS file from an `http://` (or, with `url-tls`, `https://`)
+    /// URL with default options. Requires the `url` cargo feature.
+    #[cfg(feature = "url")]
+    pub fn read_url(url: &str) -> Result<LasFile> {
+        Self::read_url_with(url, &ReadOptions::default())
+    }
+
+    /// Read a LAS file from a URL with options. Requires the `url` feature.
+    /// The response body is decoded exactly like a file's bytes.
+    #[cfg(feature = "url")]
+    pub fn read_url_with(url: &str, opts: &ReadOptions) -> Result<LasFile> {
+        let response = ureq::get(url)
+            .call()
+            .map_err(|e| LasError::Io(std::io::Error::other(format!("GET {url}: {e}"))))?;
+        let mut bytes = Vec::new();
+        response.into_body().into_reader().read_to_end(&mut bytes)?;
         Self::from_bytes(&bytes, opts)
     }
 
@@ -1129,6 +1158,14 @@ impl LasFile {
         let mut names = vec![df.index_name.clone()];
         names.extend(df.columns.iter().cloned());
         self.set_data(columns, Some(names), false)
+    }
+
+    /// The data as a polars `DataFrame` with the index (first curve) as the
+    /// first column (needs the `polars` cargo feature). Equivalent to
+    /// `self.df(false)?.to_polars()`.
+    #[cfg(feature = "polars")]
+    pub fn to_polars(&self) -> Result<polars::prelude::DataFrame> {
+        self.df(false)?.to_polars()
     }
 
     /// The data as a [`DataFrame`] indexed by the first curve (`las.df()`).

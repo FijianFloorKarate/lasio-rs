@@ -49,6 +49,10 @@ pub struct WriteOptions {
     pub data_section_header: String,
     /// Put the curve mnemonics on the data section title line.
     pub mnemonics_header: bool,
+    /// Line ending written for every `\n` (default `"\n"`). Python's
+    /// `las.write()` uses text mode, so on Windows lasio writes `os.linesep`
+    /// (`"\r\n"`); use `.newline("\r\n")` to get that.
+    pub newline: String,
 }
 
 impl Default for WriteOptions {
@@ -68,6 +72,7 @@ impl Default for WriteOptions {
             header_width: 60,
             data_section_header: "~ASCII".to_string(),
             mnemonics_header: false,
+            newline: "\n".to_string(),
         }
     }
 }
@@ -121,6 +126,15 @@ impl WriteOptions {
     pub fn mnemonics_header(mut self, b: bool) -> Self {
         self.mnemonics_header = b;
         self
+    }
+    /// Set the line ending (e.g. `"\r\n"` for CRLF). Default `"\n"`.
+    pub fn newline(mut self, s: impl Into<String>) -> Self {
+        self.newline = s.into();
+        self
+    }
+    /// Use CRLF (`"\r\n"`) line endings.
+    pub fn crlf(self) -> Self {
+        self.newline("\r\n")
     }
 }
 
@@ -207,7 +221,21 @@ fn header_line(title: &str, width: usize) -> String {
 }
 
 /// Write `las` to `out` (`lasio.writer.write`).
+///
+/// With a non-default [`WriteOptions::newline`] every `\n` of the output is
+/// translated to that string, as Python's text-mode file objects do.
 pub fn write<W: Write>(las: &mut LasFile, out: &mut W, opts: &WriteOptions) -> Result<()> {
+    if opts.newline == "\n" {
+        return write_lf(las, out, opts);
+    }
+    let mut buf: Vec<u8> = Vec::new();
+    write_lf(las, &mut buf, opts)?;
+    let text = String::from_utf8(buf).map_err(|e| LasError::Encoding(e.to_string()))?;
+    out.write_all(text.replace('\n', &opts.newline).as_bytes())?;
+    Ok(())
+}
+
+fn write_lf<W: Write>(las: &mut LasFile, out: &mut W, opts: &WriteOptions) -> Result<()> {
     // Wrap handling (see WriteOptions::wrap for the lasio quirk).
     let wrap = match opts.wrap {
         None => {

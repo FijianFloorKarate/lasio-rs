@@ -19,7 +19,13 @@ jobs:
           components: rustfmt, clippy
       - name: cargo fmt --check
         run: cargo fmt --all -- --check
-      - name: cargo clippy
+      - name: cargo clippy (default features)
         run: cargo clippy --all-targets -- -D warnings
-      - name: cargo test
+      - name: cargo clippy (all features)
+        run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: cargo test (default features)
         run: cargo test
+      - name: cargo test (url, excel, polars)
+        run: cargo test --features url,excel,polars
+      - name: cargo test (all features, incl. https)
+        run: cargo test --all-features

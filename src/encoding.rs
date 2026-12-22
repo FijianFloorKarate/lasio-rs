@@ -1,11 +1,12 @@
 //! Character-encoding detection and decoding (`lasio.reader.open_with_codecs`).
 //!
-//! lasio uses `chardet` for auto-detection. This port uses a small set of
-//! pure-Rust heuristics instead (see [`detect_encoding`]) that report the
-//! same names chardet 5.1 reported for lasio's test files: `"UTF-16"` for
-//! UTF-16 with a BOM, `"UTF-16LE"`/`"UTF-16BE"` for BOM-less UTF-16,
-//! `"ascii"`, `"utf-8"`, and `"ISO-8859-1"` for other 8-bit text. Decoding of
-//! other named encodings is delegated to `encoding_rs`.
+//! lasio uses `chardet` for auto-detection. This port does the same in
+//! stages (see [`detect_encoding`]): BOMs, BOM-less UTF-16, ASCII and strict
+//! UTF-8 are recognised directly, and any other 8-bit text is classified by
+//! Mozilla's statistical detector (the `chardetng` crate) and reported under
+//! a chardet/Python-style name (`"ISO-8859-1"`, `"Windows-1252"`,
+//! `"Windows-1251"`, `"KOI8-R"`, `"SHIFT_JIS"`, …). Decoding is done by
+//! built-in decoders for the common codecs and `encoding_rs` for the rest.
 
 use crate::error::{LasError, Result};
 
@@ -26,6 +27,12 @@ const UTF8_BOM: &[u8] = &[0xEF, 0xBB, 0xBF];
 /// Auto-detect the encoding of a byte sample. Returns `None` for an empty
 /// sample (as chardet does).
 pub fn detect_encoding(raw: &[u8]) -> Option<String> {
+    detect_encoding_sample(raw, true)
+}
+
+/// [`detect_encoding`] for a (possibly truncated) sample: `last` is false if
+/// more bytes follow the sample.
+pub fn detect_encoding_sample(raw: &[u8], last: bool) -> Option<String> {
     if raw.is_empty() {
         return None;
     }
@@ -59,7 +66,102 @@ pub fn detect_encoding(raw: &[u8]) -> Option<String> {
             // Only an incomplete sequence at the end of the sample.
             Some("utf-8".into())
         }
-        Err(_) => Some("ISO-8859-1".into()),
+        Err(_) => Some(detect_legacy(raw, last)),
+    }
+}
+
+/// Classify non-UTF-8 8-bit text with `chardetng` and name the result the way
+/// chardet would.
+///
+/// `last` says whether `raw` is the end of the input (false for a truncated
+/// sample, so a multi-byte character cut at the sample end is not penalised).
+fn detect_legacy(raw: &[u8], last: bool) -> String {
+    let mut detector = chardetng::EncodingDetector::new(chardetng::Iso2022JpDetection::Allow);
+    detector.feed(raw, last);
+    let mut guess = detector.guess(None, chardetng::Utf8Detection::Deny);
+    // Tie-break (see `python_name`): LAS headers are mostly ASCII, and with
+    // only a handful of high bytes chardetng cannot tell the Latin-script
+    // single-byte codecs apart (it picks e.g. windows-1250 for a lone 0xBA
+    // = `º`). chardet 5 – and lasio's own tests – say ISO-8859-1 there, so
+    // fall back to the Western codec unless the high bytes are numerous.
+    let high = raw.iter().filter(|b| **b >= 0x80).count();
+    if is_latin_alternative(guess) && (high <= 8 || high * 100 <= raw.len()) {
+        guess = encoding_rs::WINDOWS_1252;
+    }
+    python_name(guess, raw)
+}
+
+/// Latin-script single-byte encodings that chardetng may choose instead of
+/// windows-1252 for sparse high bytes.
+fn is_latin_alternative(enc: &'static encoding_rs::Encoding) -> bool {
+    matches!(
+        enc.name(),
+        "windows-1250"
+            | "windows-1254"
+            | "windows-1257"
+            | "windows-1258"
+            | "ISO-8859-2"
+            | "ISO-8859-3"
+            | "ISO-8859-4"
+            | "ISO-8859-10"
+            | "ISO-8859-13"
+            | "ISO-8859-14"
+            | "ISO-8859-15"
+            | "ISO-8859-16"
+            | "macintosh"
+    )
+}
+
+/// chardet/Python-style name for an `encoding_rs` encoding.
+///
+/// Tie-break for the western case: chardetng reports `windows-1252` for any
+/// Latin-1-looking text, while chardet 5 reports `ISO-8859-1` unless a byte
+/// in `0x80..=0x9F` (the C1 range, where the two codecs differ) occurs. We do
+/// the same, which also keeps lasio's own cp1252/latin-1 test files (a lone
+/// `0xBA` = `º`) reported as `ISO-8859-1`.
+fn python_name(enc: &'static encoding_rs::Encoding, raw: &[u8]) -> String {
+    let n = enc.name();
+    if n == "windows-1252" {
+        return if raw.iter().any(|b| (0x80..0xA0).contains(b)) {
+            "Windows-1252".into()
+        } else {
+            "ISO-8859-1".into()
+        };
+    }
+    let mapped = match n {
+        "windows-874" => "cp874",
+        "IBM866" => "cp866",
+        "macintosh" => "mac-roman",
+        "x-mac-cyrillic" => "mac-cyrillic",
+        "Shift_JIS" => "cp932",
+        "EUC-KR" => "cp949",
+        "Big5" => "big5hkscs",
+        "ISO-8859-8-I" => "iso8859-8",
+        other => {
+            if let Some(num) = other.strip_prefix("windows-") {
+                return format!("Windows-{num}");
+            }
+            if let Some(num) = other.strip_prefix("ISO-8859-") {
+                return format!("ISO-8859-{num}");
+            }
+            return other.to_string();
+        }
+    };
+    mapped.to_string()
+}
+
+/// The `encoding_rs` label for a Python codec name that WHATWG does not
+/// know under that name.
+fn rs_label(name: &str) -> String {
+    match norm(name).as_str() {
+        "cp874" => "windows-874".into(),
+        "mac-roman" | "macroman" | "mac" => "macintosh".into(),
+        "mac-cyrillic" | "maccyrillic" => "x-mac-cyrillic".into(),
+        "cp932" | "ms932" => "shift_jis".into(),
+        "cp949" => "euc-kr".into(),
+        "big5hkscs" | "big5-hkscs" => "big5".into(),
+        "iso2022-jp" => "iso-2022-jp".into(),
+        _ => name.trim().to_string(),
     }
 }
 
@@ -175,8 +277,8 @@ fn decode_utf8(raw: &[u8], errors: EncodingErrors) -> Result<String> {
 
 fn decode_utf16(raw: &[u8], big_endian: bool, errors: EncodingErrors) -> Result<String> {
     let mut units = Vec::with_capacity(raw.len() / 2);
-    let mut chunks = raw.chunks_exact(2);
-    for c in &mut chunks {
+    let (pairs, remainder) = raw.as_chunks::<2>();
+    for c in pairs {
         units.push(if big_endian {
             u16::from_be_bytes([c[0], c[1]])
         } else {
@@ -190,7 +292,7 @@ fn decode_utf16(raw: &[u8], big_endian: bool, errors: EncodingErrors) -> Result<
             Err(_) => bad(errors, &mut out, "utf-16", i * 2)?,
         }
     }
-    if !chunks.remainder().is_empty() {
+    if !remainder.is_empty() {
         bad(errors, &mut out, "utf-16", raw.len() - 1)?;
     }
     Ok(out)
@@ -232,7 +334,7 @@ pub fn decode(raw: &[u8], encoding: &str, errors: EncodingErrors) -> Result<Stri
         "utf-16-le" | "utf-16le" | "utf16le" => decode_utf16(raw, false, errors),
         "utf-16-be" | "utf-16be" | "utf16be" => decode_utf16(raw, true, errors),
         _ => {
-            let enc = encoding_rs::Encoding::for_label(encoding.trim().as_bytes())
+            let enc = encoding_rs::Encoding::for_label(rs_label(encoding).as_bytes())
                 .ok_or_else(|| LasError::Encoding(format!("unknown encoding: {encoding}")))?;
             let (text, had_errors) = enc.decode_without_bom_handling(raw);
             if had_errors {
@@ -289,7 +391,11 @@ pub fn decode_file_bytes(raw: &[u8], opts: &DecodeOptions) -> Result<(String, Op
             Some(n) if n > 0 => &raw[..raw.len().min(n)],
             _ => raw,
         };
-        encoding = detect_encoding(sample);
+        encoding = if sample.len() < raw.len() {
+            detect_encoding_sample(sample, false)
+        } else {
+            detect_encoding(sample)
+        };
     }
     if encoding.is_none() {
         encoding = adhoc_test_encoding(raw);
