@@ -1,3 +1,7 @@
+# Source and docs: always LF so expected-output strings and rustfmt agree on every OS.
 * text=auto eol=lf
 *.rs text eol=lf
+
+# The LAS example files are test fixtures whose exact bytes matter
+# (CRLF endings, UTF-16 encodings, BOMs). Never convert them.
 tests/examples/** -text
