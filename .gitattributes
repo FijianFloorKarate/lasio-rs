@@ -1,3 +1,3 @@
-# The LAS example files are test fixtures whose exact bytes matter
-# (CRLF endings, UTF-16 encodings, BOMs). Never convert them.
+* text=auto eol=lf
+*.rs text eol=lf
 tests/examples/** -text
