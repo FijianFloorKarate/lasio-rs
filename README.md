@@ -25,7 +25,7 @@ The crate is not published on crates.io. Add it as a git dependency:
 
 ```toml
 [dependencies]
-lasio-rs = { git = "https://github.com/<owner>/lasio-rs" }
+lasio-rs = { git = "https://github.com/FijianFloorKarate/lasio-rs" }
 ```
 
 or build from a local checkout (`cargo build --release`). The library is
