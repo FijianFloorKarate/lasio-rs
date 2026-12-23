@@ -92,7 +92,10 @@ fn write_opts() -> WriteOptions {
 
 fn take(args: &mut Vec<String>, name: &str, default: usize) -> usize {
     if let Some(i) = args.iter().position(|a| a == name) {
-        let v = args.get(i + 1).and_then(|s| s.parse().ok()).unwrap_or(default);
+        let v = args
+            .get(i + 1)
+            .and_then(|s| s.parse().ok())
+            .unwrap_or(default);
         args.drain(i..(i + 2).min(args.len()));
         v
     } else {
@@ -156,7 +159,9 @@ fn dump(files: &[String], write_dir: Option<String>) {
                                 jnum(a)
                             ));
                         }
-                        None => stats.push(format!("{{\"len\":{},\"kind\":\"str\"}}", c.data.len())),
+                        None => {
+                            stats.push(format!("{{\"len\":{},\"kind\":\"str\"}}", c.data.len()))
+                        }
                     }
                     cols.push(col);
                 }
@@ -252,7 +257,11 @@ fn main() {
             extra.push_str(&format!(",\"n_files\":{}", paths.len()));
             extra.push_str(&format!(
                 ",\"ok_files\":[{}]",
-                ok_files.iter().map(|s| jstr(s)).collect::<Vec<_>>().join(",")
+                ok_files
+                    .iter()
+                    .map(|s| jstr(s))
+                    .collect::<Vec<_>>()
+                    .join(",")
             ));
             extra.push_str(&format!(
                 ",\"failed\":[{}]",
@@ -279,7 +288,12 @@ fn main() {
                 curves = las.curves.len();
                 drop(las);
             }
-            extra.push_str(&format!(",\"file\":{},\"rows\":{},\"curves\":{}", jstr(&path), rows, curves));
+            extra.push_str(&format!(
+                ",\"file\":{},\"rows\":{},\"curves\":{}",
+                jstr(&path),
+                rows,
+                curves
+            ));
         }
         "write" => {
             let path = args.first().expect("FILE").clone();
@@ -300,7 +314,12 @@ fn main() {
                 }
             }
             let sz = fs::metadata(&out).map(|m| m.len()).unwrap_or(0);
-            extra.push_str(&format!(",\"file\":{},\"out\":{},\"out_bytes\":{}", jstr(&path), jstr(&out), sz));
+            extra.push_str(&format!(
+                ",\"file\":{},\"out\":{},\"out_bytes\":{}",
+                jstr(&path),
+                jstr(&out),
+                sz
+            ));
         }
         "writemany" => {
             let lst = args.first().expect("LIST").clone();
