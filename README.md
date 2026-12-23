@@ -67,6 +67,26 @@ polars dependency):
 lasio-rs = { version = "0.1", features = ["url", "excel", "polars"] }
 ```
 
+## Python bindings
+
+The [`python/`](python/) directory contains `lasio_rs`, a Python package
+(PyO3 + maturin) that is a drop-in for the commonly used part of lasio 0.34:
+
+```python
+import lasio_rs as lasio
+
+las = lasio.read("well.las", ignore_header_errors=True)
+gr = las["GR"]                       # numpy array, same dtype as lasio
+with open("out.las", "w") as fh:
+    las.write(fh, version=2.0)       # byte-identical to lasio
+```
+
+Build/install with `pip install ./python` (needs a Rust toolchain) or
+`maturin build --release -m python/Cargo.toml`. It is a separate crate with
+its own workspace, so the `lasio-rs` crate itself never depends on PyO3. See
+[python/README.md](python/README.md) for the supported API, the parity
+harness against lasio and the known differences.
+
 ## Quick start
 
 ```rust
