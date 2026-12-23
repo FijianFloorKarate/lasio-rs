@@ -98,7 +98,7 @@ python benchmarks/bench_python.py read benchmarks/data/synth_10mb.las --repeats 
 target/release/examples/lasio_bench read benchmarks/data/synth_10mb.las --repeats 7
 python benchmarks/run_bench.py --rust-bin PATH --repeats 7 --rounds 2 --cold-repeats 5
 python benchmarks/run_bench.py --sizes-mb 1 --repeats 2 --rounds 1 --skip-wrapped   # quick smoke test
-python benchmarks/run_bench.py --kansas-dir "D:\other\kgs"      # other Kansas folder
+python benchmarks/run_bench.py --kansas-dir "/path/to/kgs-kansas/cleaned"   # Kansas folder
 python benchmarks/run_bench.py --no-kansas                      # skip the Kansas workloads
 python benchmarks/run_bench.py --mem-only                       # only peak memory (+ Kansas check); writes results/memory_only.json
 python benchmarks/memtools.py --repeat 3 -- PYTHON benchmarks/bench_python.py read tests/examples/sample.las --repeats 1 --warmup 0
@@ -113,6 +113,27 @@ rounds x 2 implementations); trim with `--repeats`/`--rounds` or skip with `--no
 Run the Rust binary from the repository root (paths are repo-relative). The 100 MB workloads
 take a while in Python (7 repeats x 2 rounds + warm-ups); use `--repeats`/`--rounds` to trim,
 but quote the settings with the numbers.
+
+
+## Kansas folder
+
+There is no built-in Kansas folder. Point the benchmark at a folder of public KGS Kansas
+`.las` files (read in place, read-only) in one of two ways:
+
+```sh
+# command-line argument
+python benchmarks/run_bench.py --kansas-dir "/path/to/kgs-kansas/cleaned"
+
+# or an environment variable (PowerShell: $env:LASIO_BENCH_KANSAS_DIR = "/path/to/kgs-kansas/cleaned")
+export LASIO_BENCH_KANSAS_DIR="/path/to/kgs-kansas/cleaned"
+python benchmarks/run_bench.py
+```
+
+`--kansas-dir` overrides `LASIO_BENCH_KANSAS_DIR`. If neither is given, the Kansas workloads
+are skipped with a note. `--no-kansas` skips them explicitly. `benchmarks/kansas.py` accepts
+the same `--kansas-dir` argument and environment variable. The safety guard is unchanged: a
+folder whose path mentions Howard or CrownQuest is refused, and files whose header mentions
+Howard, CrownQuest or Texas are skipped.
 
 ## Caveats to state when quoting numbers
 

@@ -9,14 +9,16 @@ Guards
   * the first HEADER_LINES lines of every file are scanned; a file whose header mentions Howard,
     CrownQuest or Texas is skipped and listed (by file name + the matched keyword only).
 
-Usage:  python benchmarks/kansas.py [--kansas-dir PATH]      (prints a summary, writes the list)
+Usage:  python benchmarks/kansas.py [--kansas-dir PATH]   (default: $LASIO_BENCH_KANSAS_DIR)   (prints a summary, writes the list)
 """
 import argparse
 import os
 import re
 import sys
 
-DEFAULT_DIR = r"C:\Users\prest\Claude Code Folders\Log Jam\data\projects\kgs-kansas\cleaned"
+# No built-in folder: pass --kansas-dir PATH or set the environment variable
+# LASIO_BENCH_KANSAS_DIR (see benchmarks/README.md). None = Kansas workloads are skipped.
+DEFAULT_DIR = os.environ.get("LASIO_BENCH_KANSAS_DIR") or None
 HEADER_LINES = 60
 BAD_PATH_WORDS = ("howard", "crownquest")
 BAD_HEADER = re.compile(r"howard|crown\s*quest|texas", re.IGNORECASE)
@@ -57,6 +59,8 @@ def prepare(kansas_dir, data_dir):
 
     Returns dict: dir, files (absolute paths kept), skipped_header [{file, reason}], list_path,
     total_found, total_bytes.  Raises KansasUnavailable if the folder must not / cannot be used."""
+    if not kansas_dir:
+        raise KansasUnavailable("no Kansas folder given (use --kansas-dir or set LASIO_BENCH_KANSAS_DIR)")
     kansas_dir = os.path.abspath(kansas_dir)
     check_dir(kansas_dir)
     found = []

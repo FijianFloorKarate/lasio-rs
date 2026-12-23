@@ -170,7 +170,7 @@ def env_info(rust_bin):
         "os": platform.platform(), "machine": platform.machine(),
         "cpu": cpu_model(), "logical_cores": os.cpu_count(),
         "ram_gb": round((ram_bytes() or 0) / 2**30, 1),
-        "python": sys.version.split()[0], "python_exe": sys.executable,
+        "python": sys.version.split()[0], "python_exe": os.path.basename(sys.executable),
         "lasio": lasio.__version__, "numpy": numpy.__version__,
         "rustc": run(["rustc", "--version"]).stdout.strip() if shutil.which("rustc") else
         run([os.path.expanduser("~/.cargo/bin/rustc"), "--version"]).stdout.strip(),
@@ -252,7 +252,8 @@ def kansas_stage(a, py, rust, results_dir):
     Returns a summary dict (names, counts and generic categories only - no file contents).  If
     usable, info["timed_list"] is a gitignored list file (absolute paths) of the files that both
     libraries parse, whose parsed data AND re-read written output agree."""
-    info = {"requested_dir_tail": "/".join(os.path.normpath(a.kansas_dir).replace("\\", "/").split("/")[-2:])}
+    info = {"requested_dir_tail": ("/".join(os.path.normpath(a.kansas_dir).replace("\\", "/").split("/")[-2:])
+                                      if a.kansas_dir else "(none given)")}
     try:
         prep = kansas.prepare(a.kansas_dir, DATA)
     except kansas.KansasUnavailable as e:
@@ -354,7 +355,8 @@ def main():
     ap.add_argument("--results-dir", default=RESULTS)
     ap.add_argument("--kansas-dir", default=kansas.DEFAULT_DIR,
                     help="real KGS Kansas .las folder, read IN PLACE (read-only). Skipped with a note if it "
-                         "does not exist; refused if the path mentions howard/crownquest. Default: %(default)s")
+                         "does not exist; refused if the path mentions howard/crownquest. Default: the "
+                         "LASIO_BENCH_KANSAS_DIR environment variable, if set; otherwise Kansas is skipped")
     ap.add_argument("--no-kansas", action="store_true", help="skip the Kansas workloads")
     ap.add_argument("--mem-only", action="store_true",
                     help="only run: env, Kansas check (needed to pick the file set) and the peak-memory section; "
