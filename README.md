@@ -29,7 +29,24 @@ lasio-rs = { git = "https://github.com/FijianFloorKarate/lasio-rs" }
 ```
 
 or build from a local checkout (`cargo build --release`). The library is
-imported as `lasio_rs`. Minimum Rust version: 1.75.
+imported as `lasio_rs`. Minimum Rust version: 1.88 (the `excel` and `polars`
+features pull in dependencies that need 1.89).
+
+### Optional cargo features
+
+All of these are off by default (the default build has no HTTP, Excel or
+polars dependency):
+
+| Feature | What it adds | Dependency |
+|---|---|---|
+| `url` | `LasFile::read_url(url)` / `read_url_with`, `lasio_rs::read_url`, and `LasFile::read("http://…")` fetches over plain HTTP (blocking). | `ureq` (no TLS) |
+| `url-tls` | Also `https://` URLs (implies `url`). | `ureq` + `rustls` |
+| `excel` | `LasFile::to_excel(path)`, `to_excel_bytes()`, `to_excel_workbook()`: lasio's `ExcelConverter` layout (sheets `Header` and `Curves`). | `rust_xlsxwriter` |
+| `polars` | `LasFile::to_polars()` and `DataFrame::to_polars()`; the index is the first column. | `polars` (default features off) |
+
+```toml
+lasio-rs = { git = "https://github.com/FijianFloorKarate/lasio-rs", features = ["url", "excel", "polars"] }
+```
 
 ## Library usage
 
@@ -119,17 +136,18 @@ Example: `lasio-rs convert old_12.las new_20.las --version 2.0 --wrap no`.
 | `mnemonic_case` upper/lower/preserve | yes | yes | |
 | Duplicate mnemonics → `:1`, `:2` suffixes; rename; delete | yes | yes | |
 | `ignore_header_errors`, `ignore_comments`, `ignore_data_comments`, `ignore_data` | yes | yes | |
-| `null_policy` / `read_policy` (named + custom lists + regex) | yes | yes | Unknown keys in a custom list are an error in lasio-rs. |
+| `null_policy` / `read_policy` (named + custom lists + regex) | yes | yes | Unknown string keys in a custom list are ignored (logged), like lasio; an unknown *named* policy is an error (lasio: `KeyError`). |
 | `accept_regexp_sub_recommendations` | yes | yes | |
 | `dtypes` (auto / per-curve / dict / none) | yes | yes | |
 | `engine="numpy"` / `"normal"` | yes | yes | Fast engine is bounded by the section end (see below). |
-| Encodings: BOM, explicit `encoding=`, `encoding_errors` | yes | yes | Via `encoding_rs` + hand-written codecs for latin-1 / cp1252 / UTF-16. |
-| Encoding autodetection | chardet / cchardet | built-in heuristic | Pure Rust; reports chardet-5.1-style names (`ISO-8859-1`, `UTF-16LE`, …). Results may differ from whichever chardet version is installed. |
-| Read from path / string / bytes / reader | yes | yes | URLs are not fetched. |
-| Write LAS 1.2 / 2.0, wrapped/unwrapped, `fmt`, `column_fmt`, `len_numeric_field`, spacers, `data_section_header`, `mnemonics_header` | yes | yes | Byte-identical output on lasio's example files (see REPORT.md). |
+| Encodings: BOM, explicit `encoding=`, `encoding_errors` | yes | yes | Via `encoding_rs` + hand-written codecs for latin-1 / cp1252 / UTF-16. Python codec names (`cp1252`, `iso8859-2`, `mac-roman`, …) are accepted. |
+| Encoding autodetection | chardet / cchardet | BOM / UTF-16 / UTF-8 checks, then `chardetng` | Pure Rust. Reports chardet-style names (`ISO-8859-1`, `Windows-1252`, `Windows-1251`, `UTF-16LE`, …). Results may differ from whichever chardet version is installed. |
+| Read from path / string / bytes / reader / URL | yes | yes | URLs need the `url` feature (`url-tls` for https). |
+| Write LAS 1.2 / 2.0, wrapped/unwrapped, `fmt`, `column_fmt`, `len_numeric_field`, spacers, `data_section_header`, `mnemonics_header` | yes | yes | Byte-identical output on lasio's example files (see REPORT.md). Wrapped output breaks at hyphens like `textwrap`. `WriteOptions::newline("\r\n")` writes CRLF (what text-mode `write()` produces on Windows). |
 | Write LAS 3.0 | no | no | |
 | `las.df()` / `set_data_from_df` | pandas | `DataFrame` struct | Minimal column-store, not pandas. |
-| `to_excel` / `to_csv` | yes / yes | no / yes | No Excel writer. |
+| `to_excel` / `to_csv` | yes / yes | `excel` feature / yes | Same sheets and cells as lasio (checked cell by cell against openpyxl output); string curve data is written as text (lasio raises `TypeError`). |
+| polars `DataFrame` | no | `polars` feature | `LasFile::to_polars()`. |
 | JSON export | yes | yes | Integers (header values and curve data) exported as numbers — lasio emits `null` for numpy integers; string curve data supported (lasio raises `TypeError`). |
 | `depth_m` / `depth_ft`, `stack_curves`, `update_curve`, `append/insert/delete_curve` | yes | yes | |
 | Pickling / `copy.deepcopy` | yes | `Clone` | |
@@ -148,11 +166,30 @@ Example: `lasio-rs convert old_12.las new_20.las --version 2.0 --wrap no`.
   integer curve data, which lasio holds as numpy integers and serialises as
   `null` — are written as numbers; string curves are written instead of
   raising `TypeError`.
-- **Encoding detection** is a heuristic (BOM → UTF-8/UTF-16/UTF-32, strict
-  UTF-8 check, ASCII, otherwise ISO-8859-1/cp1252). It does not do the
-  statistical language detection chardet does.
-- **Text wrapping** of long description lines does not split on hyphens.
-- **Output newlines** are always `\n`.
+- **Encoding detection** is staged: BOM (UTF-8/16/32), BOM-less UTF-16,
+  ASCII and strict UTF-8 are recognised first; any other 8-bit text goes to
+  Mozilla's `chardetng`. chardetng is statistical and not chardet, so names
+  and edge-case results can differ. One tie-break is added: when chardetng
+  picks a Latin-script single-byte codec (windows-1250, ISO-8859-2, …) but the
+  sample has only a handful of high bytes (≤ 8, or ≤ 1% of the sample), the
+  Western codec is reported instead — `ISO-8859-1`, or `Windows-1252` if a
+  byte in `0x80..0x9F` occurs — matching chardet 5 and lasio's own
+  `encodings_cp1252.las` / `encodings_iso88591.las` tests (a lone `0xBA` is
+  `º`, not `ş`).
+- **Text wrapping** follows `textwrap.TextWrapper` including
+  `break_on_hyphens=True`, using CPython 3.15's `wordsep_re` and
+  `_handle_long_word` (older CPythons do not break long words at hyphens).
+- **Output newlines** default to `\n` (also on Windows). Python's text-mode
+  `write()` emits `os.linesep`; pass `WriteOptions::newline("\r\n")` for
+  CRLF.
+- **URLs**: only strings starting with `http://` or `https://` are treated as
+  URLs (lasio uses `startswith("http")`), and only with the `url` feature.
+- **Excel**: header values `NaN`/`inf` are left empty; string curve data is
+  written as text.
+- **Unknown policy keys.** An unknown string in a custom `null_policy` /
+  `read_policy` list is ignored with a warning. (In lasio it is appended to
+  the substitution list and, being a string, would later be unpacked as a
+  regexp pattern/replacement pair; ignoring it is the documented intent.)
 - `set_data(..., truncate=true)` truncates as documented (lasio's
   implementation has a bug that ignores it).
 
@@ -162,6 +199,10 @@ Example: `lasio-rs convert old_12.las new_20.las --version 2.0 --wrap no`.
 [`tests/PORTED_TESTS.md`](tests/PORTED_TESTS.md) for the mapping of every
 lasio test function) plus unit tests. All LAS files used are lasio's own
 example files, copied into `tests/examples/`.
+
+Run the feature-gated tests with `cargo test --features url,excel,polars`
+(`--all-features` also enables `url-tls`, which needs a C toolchain for
+rustls).
 
 A differential harness (`examples/lasdump.rs` + `tools/differential/compare.py`)
 compares parsing, data and written output against Python lasio for every

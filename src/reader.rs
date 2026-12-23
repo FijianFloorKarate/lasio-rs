@@ -816,9 +816,10 @@ pub fn get_substitutions(read_policy: &Policy, null_policy: &Policy) -> Result<S
                                 &mut out.version_null,
                             )?;
                             if !found {
-                                return Err(LasError::Value(format!(
-                                    "unknown {typ} substitution key {k:?}"
-                                )));
+                                // lasio's `else: all_subs.append(item)`: an
+                                // unknown key is carried along but has no
+                                // effect. Not an error.
+                                log::warn!("ignoring unknown {typ} substitution key {k:?}");
                             }
                         }
                         PolicyItem::Number(n) => out.numerical_subs.push(*n),
@@ -1013,7 +1014,7 @@ pub fn read_data_section_normal(
         return Ok(Vec::new());
     }
     let ncols = n_columns as usize;
-    if toks.len() % ncols != 0 {
+    if !toks.len().is_multiple_of(ncols) {
         return Err(LasError::Data(format!(
             "Cannot reshape ~A data size ({},) into {} columns",
             toks.len(),

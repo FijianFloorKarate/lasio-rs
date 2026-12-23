@@ -97,3 +97,37 @@ impl DataFrame {
         )
     }
 }
+
+#[cfg(feature = "polars")]
+mod polars_impl {
+    use super::DataFrame;
+    use crate::error::{LasError, Result};
+    use crate::value::CurveData;
+    use polars::prelude::{Column, NamedFrom, PlSmallStr, Series};
+
+    fn series(name: &str, data: &CurveData) -> Series {
+        match data {
+            CurveData::Float(v) => Series::new(PlSmallStr::from_str(name), v.as_slice()),
+            CurveData::Int(v) => Series::new(PlSmallStr::from_str(name), v.as_slice()),
+            CurveData::Str(v) => Series::new(PlSmallStr::from_str(name), v.as_slice()),
+        }
+    }
+
+    impl DataFrame {
+        /// Convert to a polars `DataFrame` (needs the `polars` cargo feature).
+        ///
+        /// polars has no row index, so the index (the first curve) becomes
+        /// the first column, named [`DataFrame::index_name`]. Float NaN is
+        /// kept as NaN (as in pandas); integer and string columns keep their
+        /// types. A column that has the same name as the index is an error.
+        pub fn to_polars(&self) -> Result<polars::prelude::DataFrame> {
+            let mut cols: Vec<Column> = Vec::with_capacity(self.columns.len() + 1);
+            cols.push(series(&self.index_name, &self.index).into());
+            for (name, data) in self.columns.iter().zip(&self.data) {
+                cols.push(series(name, data).into());
+            }
+            polars::prelude::DataFrame::new(self.len(), cols)
+                .map_err(|e| LasError::Value(format!("polars conversion failed: {e}")))
+        }
+    }
+}

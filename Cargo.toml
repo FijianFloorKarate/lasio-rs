@@ -2,7 +2,7 @@
 name = "lasio-rs"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.75"
+rust-version = "1.88"
 description = "Rust port of lasio: read and write Log ASCII Standard (LAS 1.2/2.0/3.0) well-log files"
 license = "MIT"
 repository = ""
@@ -24,5 +24,26 @@ regex = "1"
 fancy-regex = "0.14"
 encoding_rs = "0.8"
 log = "0.4"
+chardetng = "1"
+ureq = { version = "3", optional = true, default-features = false }
+rust_xlsxwriter = { version = "0.107", optional = true }
+polars = { version = "0.55", optional = true, default-features = false }
+
+[features]
+default = []
+# Read LAS files from http:// URLs (lasio.read("http://...")); small blocking
+# client (ureq) without TLS.
+url = ["dep:ureq"]
+# Additionally read https:// URLs (pulls in rustls).
+url-tls = ["url", "ureq/rustls"]
+# Export to .xlsx like lasio's ExcelConverter.
+excel = ["dep:rust_xlsxwriter"]
+# Convert to a polars DataFrame.
+polars = ["dep:polars"]
 
 [dev-dependencies]
+calamine = "0.40"
+
+[[example]]
+name = "las2xlsx"
+required-features = ["excel"]
