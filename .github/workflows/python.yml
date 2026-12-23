@@ -1,0 +1,60 @@
+name: Python bindings
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  wheels:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    # Python 3.15 is new: keep its jobs informative until numpy/pandas wheels
+    # for it are universally available on the runners.
+    continue-on-error: ${{ matrix.python-version == '3.15' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12", "3.13", "3.15"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          allow-prereleases: true
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - name: Install build and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "maturin>=1.9,<2" pytest numpy pandas chardet "lasio==0.34"
+      - name: cargo fmt / clippy (bindings crate)
+        if: matrix.python-version == '3.13'
+        run: |
+          cargo fmt --manifest-path python/Cargo.toml -- --check
+          cargo clippy --manifest-path python/Cargo.toml -- -D warnings
+        env:
+          PYO3_PYTHON: python
+      - name: Build wheel (maturin, release)
+        run: maturin build --release -m python/Cargo.toml -i python -o dist
+      - name: Install wheel
+        run: python -m pip install --no-index --find-links dist lasio-rs
+      - name: pytest
+        # Run from the repo root so `import lasio_rs` resolves to the
+        # installed wheel, not the python/lasio_rs source directory.
+        run: python -m pytest python/tests -q
+      - name: Parity vs lasio 0.34 on tests/examples
+        run: python python/parity/compare_lasio.py tests/examples tests/fixtures --quiet --json parity-${{ matrix.os }}-py${{ matrix.python-version }}.json
+      - name: Benchmark (informative)
+        run: python python/parity/bench_lasio.py tests/examples --repeat 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wheel-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: |
+            dist/*.whl
+            parity-*.json

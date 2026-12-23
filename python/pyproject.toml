@@ -1,0 +1,35 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "lasio-rs"
+version = "0.1.1"
+description = "lasio-compatible LAS (Log ASCII Standard) reader/writer backed by the lasio-rs Rust crate"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.21"]
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+pandas = ["pandas"]
+test = ["pytest", "pandas", "lasio==0.34"]
+
+[project.urls]
+Repository = "https://github.com/FijianFloorKarate/lasio-rs"
+
+[tool.maturin]
+# Mixed Rust/Python project: python/lasio_rs/*.py plus the native
+# extension lasio_rs._lasio_rs.
+module-name = "lasio_rs._lasio_rs"
+python-source = "."
+profile = "release"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
