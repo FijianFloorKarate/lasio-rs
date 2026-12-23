@@ -1,12 +1,13 @@
 [package]
 name = "lasio-rs"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.88"
 description = "Rust port of lasio: read and write Log ASCII Standard (LAS 1.2/2.0/3.0) well-log files"
 license = "MIT"
 repository = "https://github.com/FijianFloorKarate/lasio-rs"
 readme = "README.md"
+documentation = "https://docs.rs/lasio-rs"
 keywords = ["las", "well-log", "geophysics", "petroleum", "lasio"]
 categories = ["parser-implementations", "science"]
 exclude = ["/lasio-upstream", "/scratch", "/.venv-ref", "/rustup-init.exe", "/REPORT.md"]

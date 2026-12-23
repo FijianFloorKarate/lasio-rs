@@ -1,5 +1,10 @@
 # lasio-rs
 
+[![crates.io](https://img.shields.io/crates/v/lasio-rs.svg)](https://crates.io/crates/lasio-rs)
+[![docs.rs](https://img.shields.io/docsrs/lasio-rs)](https://docs.rs/lasio-rs)
+[![CI](https://github.com/FijianFloorKarate/lasio-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/FijianFloorKarate/lasio-rs/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/crates/l/lasio-rs.svg)](https://github.com/FijianFloorKarate/lasio-rs/blob/main/LICENSE)
+
 Rust port of lasio (https://github.com/kinverarity1/lasio).
 
 `lasio-rs` reads and writes **Log ASCII Standard** (LAS) well-log files —
@@ -21,16 +26,30 @@ port and is not affiliated with or endorsed by the lasio project.
 
 ## Installation
 
-The crate is not published on crates.io. Add it as a git dependency:
+`lasio-rs` is published on [crates.io](https://crates.io/crates/lasio-rs).
+Add it with:
+
+```sh
+cargo add lasio-rs
+```
+
+or put this in your `Cargo.toml`:
 
 ```toml
 [dependencies]
-lasio-rs = { git = "https://github.com/FijianFloorKarate/lasio-rs" }
+lasio-rs = "0.1"
 ```
 
-or build from a local checkout (`cargo build --release`). The library is
-imported as `lasio_rs`. Minimum Rust version: 1.88 (the `excel` and `polars`
-features pull in dependencies that need 1.89).
+The library is imported as `lasio_rs` (for example `use lasio_rs::LasFile;`).
+API documentation is on [docs.rs/lasio-rs](https://docs.rs/lasio-rs).
+Minimum Rust version: 1.88 (the `excel` and `polars` features pull in
+dependencies that need 1.89).
+
+To install the command-line tool (see [Command-line tool](#command-line-tool)):
+
+```sh
+cargo install lasio-rs
+```
 
 ### Optional cargo features
 
@@ -45,8 +64,38 @@ polars dependency):
 | `polars` | `LasFile::to_polars()` and `DataFrame::to_polars()`; the index is the first column. | `polars` (default features off) |
 
 ```toml
-lasio-rs = { git = "https://github.com/FijianFloorKarate/lasio-rs", features = ["url", "excel", "polars"] }
+lasio-rs = { version = "0.1", features = ["url", "excel", "polars"] }
 ```
+
+## Quick start
+
+```rust
+use lasio_rs::{LasFile, WriteOptions};
+
+fn main() -> lasio_rs::Result<()> {
+    // Read a LAS file (lasio.read("sample.las")).
+    let mut las = LasFile::read("tests/examples/sample.las")?;
+
+    // Header items by mnemonic, curves by mnemonic.
+    println!("well: {}", las.well["WELL"].value);
+    for curve in las.curves.iter() {
+        println!("{} [{}] {} samples", curve.mnemonic(), curve.unit, curve.data.len());
+    }
+    println!("first DT value: {:?}", las["DT"].get(0));
+
+    // Write LAS 2.0 as text, or to a file.
+    let text = las.write_string(&WriteOptions::new().version(2.0))?;
+    println!("{} characters written", text.len());
+    las.write_to_path("out.las", &WriteOptions::new().version(2.0))?;
+    Ok(())
+}
+```
+
+`tests/examples/sample.las` is one of lasio's example files, included in this
+repository; point the path at your own `.las` file. A longer walkthrough
+follows, and the full example is in
+[`examples/quickstart.rs`](https://github.com/FijianFloorKarate/lasio-rs/blob/main/examples/quickstart.rs)
+(`cargo run --example quickstart`).
 
 ## Library usage
 
@@ -123,6 +172,26 @@ lasio-rs --version
 
 Example: `lasio-rs convert old_12.las new_20.las --version 2.0 --wrap no`.
 
+## Compatibility with lasio
+
+- Ported from Python [lasio](https://github.com/kinverarity1/lasio) 0.34.
+  251 of lasio's 265 test functions are ported and pass; the 14 that are not
+  mostly test Python-only behaviour (pickle, the `git describe` version
+  helper, the `lasio.examples` module, Python's `json.dumps`, and similar),
+  plus two Excel-export tests. See
+  [`tests/PORTED_TESTS.md`](https://github.com/FijianFloorKarate/lasio-rs/blob/main/tests/PORTED_TESTS.md).
+- Written LAS output is byte-identical to lasio on lasio's example files
+  (see [REPORT.md](https://github.com/FijianFloorKarate/lasio-rs/blob/main/REPORT.md)).
+- lasio's 133 example files: 105 are parsed by both libraries. 7 more are
+  read by lasio-rs but not by lasio 0.34 in the benchmark environment: the
+  three LAS 3.0 "0-d Array" files (lasio raises `TypeError`) and the four
+  UTF-16 encoded files (lasio cannot find the sections or fails in the
+  header). One further file, `encodings_utf8.las`, is read by both, but one
+  non-ASCII curve mnemonic is decoded differently. See
+  [benchmarks/results/table.md](https://github.com/FijianFloorKarate/lasio-rs/blob/main/benchmarks/results/table.md).
+- Known differences from lasio are listed under
+  [Documented differences](#documented-differences) below.
+
 ## Feature parity with lasio 0.34
 
 | Feature | lasio | lasio-rs | Notes |
@@ -143,7 +212,7 @@ Example: `lasio-rs convert old_12.las new_20.las --version 2.0 --wrap no`.
 | Encodings: BOM, explicit `encoding=`, `encoding_errors` | yes | yes | Via `encoding_rs` + hand-written codecs for latin-1 / cp1252 / UTF-16. Python codec names (`cp1252`, `iso8859-2`, `mac-roman`, …) are accepted. |
 | Encoding autodetection | chardet / cchardet | BOM / UTF-16 / UTF-8 checks, then `chardetng` | Pure Rust. Reports chardet-style names (`ISO-8859-1`, `Windows-1252`, `Windows-1251`, `UTF-16LE`, …). Results may differ from whichever chardet version is installed. |
 | Read from path / string / bytes / reader / URL | yes | yes | URLs need the `url` feature (`url-tls` for https). |
-| Write LAS 1.2 / 2.0, wrapped/unwrapped, `fmt`, `column_fmt`, `len_numeric_field`, spacers, `data_section_header`, `mnemonics_header` | yes | yes | Byte-identical output on lasio's example files (see REPORT.md). Wrapped output breaks at hyphens like `textwrap`. `WriteOptions::newline("\r\n")` writes CRLF (what text-mode `write()` produces on Windows). |
+| Write LAS 1.2 / 2.0, wrapped/unwrapped, `fmt`, `column_fmt`, `len_numeric_field`, spacers, `data_section_header`, `mnemonics_header` | yes | yes | Byte-identical output on lasio's example files (see [REPORT.md](https://github.com/FijianFloorKarate/lasio-rs/blob/main/REPORT.md)). Wrapped output breaks at hyphens like `textwrap`. `WriteOptions::newline("\r\n")` writes CRLF (what text-mode `write()` produces on Windows). |
 | Write LAS 3.0 | no | no | |
 | `las.df()` / `set_data_from_df` | pandas | `DataFrame` struct | Minimal column-store, not pandas. |
 | `to_excel` / `to_csv` | yes / yes | `excel` feature / yes | Same sheets and cells as lasio (checked cell by cell against openpyxl output); string curve data is written as text (lasio raises `TypeError`). |
@@ -196,7 +265,7 @@ Example: `lasio-rs convert old_12.las new_20.las --version 2.0 --wrap no`.
 ## Tests
 
 `cargo test` runs the port of lasio's own test suite (see
-[`tests/PORTED_TESTS.md`](tests/PORTED_TESTS.md) for the mapping of every
+[`tests/PORTED_TESTS.md`](https://github.com/FijianFloorKarate/lasio-rs/blob/main/tests/PORTED_TESTS.md) for the mapping of every
 lasio test function) plus unit tests. All LAS files used are lasio's own
 example files, copied into `tests/examples/`.
 
@@ -209,7 +278,7 @@ compares parsing, data and written output against Python lasio for every
 example file; it requires a local Python environment with lasio installed.
 
 
-## BENCHMARKS
+## Benchmarks
 
 Speed and memory comparison of lasio-rs against Python lasio 0.34, measured on Windows
 (AMD Ryzen 9 5900HS, 16 logical cores, 15.4 GB RAM), **under background load** (total CPU
@@ -217,8 +286,8 @@ load about 78-80 % at the start, about 1-2 % at the end), power plan "Silent" on
 Inputs: the 708 real public KGS Kansas LAS files (read in place), lasio's own example files,
 and seeded synthetic LAS 2.0 files (depth + 15 curves). Default options on both sides.
 3 repeats x 2 interleaved rounds (6 samples each); speedup = lasio median / lasio-rs median.
-Harness, method and full details: [benchmarks/README.md](benchmarks/README.md);
-results: [benchmarks/results/table.md](benchmarks/results/table.md).
+Harness, method and full details: [benchmarks/README.md](https://github.com/FijianFloorKarate/lasio-rs/blob/main/benchmarks/README.md);
+results: [benchmarks/results/table.md](https://github.com/FijianFloorKarate/lasio-rs/blob/main/benchmarks/results/table.md).
 
 | Workload | lasio median (s) | lasio-rs median (s) | Speedup |
 |---|---:|---:|---:|
@@ -233,13 +302,32 @@ results: [benchmarks/results/table.md](benchmarks/results/table.md).
 | write synthetic 10 MB | 3.41 | 1.15 | 3.0x |
 | write synthetic 100 MB | 33.99 | 11.93 | 2.8x |
 | cold process, read synthetic 10 MB (incl. startup) | 0.95 | 0.24 | 3.9x |
+| cold process, read tiny `sample.las` (startup baseline) | 0.267 | 0.017 | 15.7x |
 
-Peak memory: read synthetic 100 MB, lasio 1036 MB vs lasio-rs 518 MB; one pass over the
-Kansas files, lasio 62 MB vs lasio-rs 19 MB. Written files were byte-identical between the
-two libraries for all synthetic writes and all 708 Kansas writes. Single machine, single run
-under background load; rerun on an idle machine for final numbers.
+| Peak memory | lasio | lasio-rs | lasio-rs uses |
+|---|---:|---:|---:|
+| tiny `sample.las` (baseline) | 33 MB | 7 MB | about 1/5 |
+| read synthetic 100 MB | 1036 MB | 518 MB | about half |
+| read Kansas (708 files, one pass) | 62 MB | 19 MB | about 1/3 |
+
+Written files were byte-identical between the two libraries for all synthetic
+writes and all 708 Kansas writes.
+
+Caveats: single machine, single run **under background load** (about 78-80 %
+CPU at the start), so absolute seconds are slower and noisier than on an idle
+machine; the speedup ratios are the more robust figure. The memory saving
+depends on the workload: about two thirds less on the Kansas files, about half
+on the 100 MB file.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Original lasio code copyright (c) 2013-2020 Kent
-Inverarity and contributors; Rust port copyright (c) 2026 Preston Cook.
+MIT — see [LICENSE](https://github.com/FijianFloorKarate/lasio-rs/blob/main/LICENSE).
+Original lasio code copyright (c) 2013-2020 Kent Inverarity and contributors;
+Rust port copyright (c) 2026 Preston Cook. Thanks to Kent Inverarity and the
+lasio contributors for lasio.
+
+Links: [crates.io](https://crates.io/crates/lasio-rs) ·
+[docs.rs](https://docs.rs/lasio-rs) ·
+[GitHub](https://github.com/FijianFloorKarate/lasio-rs) ·
+[lasio (Python)](https://github.com/kinverarity1/lasio) ·
+[changelog](https://github.com/FijianFloorKarate/lasio-rs/blob/main/CHANGELOG.md)
