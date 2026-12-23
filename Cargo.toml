@@ -45,5 +45,9 @@ polars = ["dep:polars"]
 calamine = "0.40"
 
 [[example]]
+name = "lasio_bench"
+path = "benchmarks/bench_rust.rs"
+
+[[example]]
 name = "las2xlsx"
 required-features = ["excel"]

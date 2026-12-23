@@ -1,0 +1,1142 @@
+{
+ "results": [
+  {
+   "file": "benchmarks/data/synth_1mb.las",
+   "synthetic": true,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5649,
+   "curves": 16
+  },
+  {
+   "file": "benchmarks/data/synth_10mb.las",
+   "synthetic": true,
+   "status": "PASS",
+   "detail": [],
+   "rows": 56497,
+   "curves": 16
+  },
+  {
+   "file": "benchmarks/data/synth_100mb.las",
+   "synthetic": true,
+   "status": "PASS",
+   "detail": [],
+   "rows": 564971,
+   "curves": 16
+  },
+  {
+   "file": "benchmarks/data/synth_10mb_wrapped.las",
+   "synthetic": true,
+   "status": "PASS",
+   "detail": [],
+   "rows": 56497,
+   "curves": 16
+  },
+  {
+   "file": "tests/examples/1.2/issue-264-dot-delimiter.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 5
+  },
+  {
+   "file": "tests/examples/1.2/sample.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/1.2/sample_big.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 29897,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/1.2/sample_curve_api.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/1.2/sample_inf_api_leading_zero.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/1.2/sample_inf_uwi_leading_zero.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/1.2/sample_minimal.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/1.2/sample_wrapped.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5,
+   "curves": 36
+  },
+  {
+   "file": "tests/examples/1001178549.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5,
+   "curves": 27
+  },
+  {
+   "file": "tests/examples/2.0/sample_2.0-small-neg-values.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/2.0/sample_2.0.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/2.0/sample_2.0_based.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 6,
+   "curves": 3
+  },
+  {
+   "file": "tests/examples/2.0/sample_2.0_empty_other_section.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/2.0/sample_2.0_inf_api_leading_zero.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/2.0/sample_2.0_inf_uwi.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/2.0/sample_2.0_inf_uwi_leading_zero.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/2.0/sample_2.0_minimal.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/2.0/sample_2.0_tab_dlm.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/2.0/sample_2.0_universal_newline.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/2.0/sample_2.0_wrapped.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2,
+   "curves": 36
+  },
+  {
+   "file": "tests/examples/2.0/sample_2.0_wrong_stop_value.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/3.0/0-d Array #1 (MS).las",
+   "synthetic": false,
+   "status": "FAIL",
+   "detail": [
+    "only one library failed: lasio=TypeError: iteration over a 0-d array lasio-rs=ok"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/0-d Array #2 (MS).las",
+   "synthetic": false,
+   "status": "FAIL",
+   "detail": [
+    "only one library failed: lasio=TypeError: iteration over a 0-d array lasio-rs=ok"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/0-d Array #3 (MS).las",
+   "synthetic": false,
+   "status": "FAIL",
+   "detail": [
+    "only one library failed: lasio=TypeError: iteration over a 0-d array lasio-rs=ok"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #1 (MS).LAS",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+    "lasio-rs: index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #10 (SS).LAS",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 145,
+   "curves": 36
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #11 (SS).las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 96,
+   "curves": 31
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #12 (SS).LAS",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+    "lasio-rs: index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #13 (SS).LAS",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+    "lasio-rs: index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #14 (SS).LAS",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+    "lasio-rs: index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #15 (SS).LAS",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+    "lasio-rs: index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #16 (SS).LAS",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+    "lasio-rs: index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #2 (MS).LAS",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+    "lasio-rs: index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #3 (MS).LAS",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+    "lasio-rs: index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #4 (MS).LAS",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+    "lasio-rs: index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #5 (MS).LAS",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+    "lasio-rs: index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #6 (SS).LAS",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+    "lasio-rs: index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #7 (SS).LAS",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: ValueError: Cannot reshape ~A data size (5075,) into 31 columns",
+    "lasio-rs: LAS data error: Cannot reshape ~A data size (5075,) into 31 columns"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #8 (SS).las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 201,
+   "curves": 10
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Error #9 (SS).LAS",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: ValueError: Cannot reshape ~A data size (4930,) into 30 columns",
+    "lasio-rs: LAS data error: Cannot reshape ~A data size (4930,) into 30 columns"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Unknown #1(SS).las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 101,
+   "curves": 16
+  },
+  {
+   "file": "tests/examples/3.0/Curve-Param Unknown #2 (SS).LAS",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 71,
+   "curves": 45
+  },
+  {
+   "file": "tests/examples/3.0/Good File (SS).las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 161,
+   "curves": 6
+  },
+  {
+   "file": "tests/examples/3.0/Reshape Error #1 (SS).las",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: ValueError: Cannot reshape ~A data size (2406,) into 7 columns",
+    "lasio-rs: LAS data error: Cannot reshape ~A data size (2406,) into 7 columns"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Reshape Error #2 (SS).las",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: ValueError: Cannot reshape ~A data size (2139,) into 24 columns",
+    "lasio-rs: LAS data error: Cannot reshape ~A data size (2139,) into 24 columns"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/Reshape Error #3 (SS).las",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: ValueError: Cannot reshape ~A data size (1116,) into 13 columns",
+    "lasio-rs: LAS data error: Cannot reshape ~A data size (1116,) into 13 columns"
+   ]
+  },
+  {
+   "file": "tests/examples/3.0/las-30a-revised-2010.las",
+   "synthetic": false,
+   "status": "WARN",
+   "detail": [
+    "re-read of written output failed: ValueError: Cannot reshape ~A data size (3,) into 15 columns"
+   ],
+   "rows": 3,
+   "curves": 15
+  },
+  {
+   "file": "tests/examples/3.0/sample_3.0.las",
+   "synthetic": false,
+   "status": "WARN",
+   "detail": [
+    "re-read of written output failed: ValueError: Cannot reshape ~A data size (3,) into 15 columns"
+   ],
+   "rows": 3,
+   "curves": 15
+  },
+  {
+   "file": "tests/examples/3.0/sample_3.0_tab_dlm.las",
+   "synthetic": false,
+   "status": "WARN",
+   "detail": [
+    "re-read of written output failed: ValueError: Cannot reshape ~A data size (3,) into 15 columns"
+   ],
+   "rows": 3,
+   "curves": 15
+  },
+  {
+   "file": "tests/examples/6038187_v1.2.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2732,
+   "curves": 9
+  },
+  {
+   "file": "tests/examples/6038187_v1.2_short.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 121,
+   "curves": 9
+  },
+  {
+   "file": "tests/examples/UWI_API_leading_zero.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/alog.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 24,
+   "curves": 9
+  },
+  {
+   "file": "tests/examples/autodepthindex_F.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 101,
+   "curves": 2
+  },
+  {
+   "file": "tests/examples/autodepthindex_FEET.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 101,
+   "curves": 2
+  },
+  {
+   "file": "tests/examples/autodepthindex_FT.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 101,
+   "curves": 2
+  },
+  {
+   "file": "tests/examples/autodepthindex_M.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 101,
+   "curves": 2
+  },
+  {
+   "file": "tests/examples/autodepthindex_M_FT.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 101,
+   "curves": 2
+  },
+  {
+   "file": "tests/examples/autodepthindex_M_lower.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 101,
+   "curves": 2
+  },
+  {
+   "file": "tests/examples/autodepthindex_point_one_inch.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8063,
+   "curves": 2
+  },
+  {
+   "file": "tests/examples/barebones.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2,
+   "curves": 1
+  },
+  {
+   "file": "tests/examples/barebones2.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/blank_line.las",
+   "synthetic": false,
+   "status": "WARN",
+   "detail": [
+    "write failed in one library only: lasio=IndexError: index -1 is out of bounds for axis 0 with size 0 lasio-rs=ok"
+   ],
+   "rows": 0,
+   "curves": 1
+  },
+  {
+   "file": "tests/examples/blank_line_start.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/colon_pick_end.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/colon_pick_start.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/comma_decimal_mark.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/data_characters.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2,
+   "curves": 4
+  },
+  {
+   "file": "tests/examples/data_characters_numeric.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2,
+   "curves": 4
+  },
+  {
+   "file": "tests/examples/dodgy_param_sect.las",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: LASHeaderError: Line 31 (section ~PARAMETER INFORMATION): \"DEPTH     DT       RHOB     NPHI     SFLU     SFLA      ILM      ILD\"",
+    "lasio-rs: LAS header error: Line 31 (section ~PARAMETER INFORMATION): \"DEPTH     DT       RHOB     NPHI     SFLU     SFLA      ILM      ILD\""
+   ]
+  },
+  {
+   "file": "tests/examples/duplicate_step.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/emptyparam.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/encodings_cp1252.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/encodings_iso88591.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/encodings_utf16be.las",
+   "synthetic": false,
+   "status": "FAIL",
+   "detail": [
+    "only one library failed: lasio=KeyError: 'No ~ sections found. Is this a LAS file?' lasio-rs=ok"
+   ]
+  },
+  {
+   "file": "tests/examples/encodings_utf16bebom.las",
+   "synthetic": false,
+   "status": "FAIL",
+   "detail": [
+    "only one library failed: lasio=KeyError: 'No ~ sections found. Is this a LAS file?' lasio-rs=ok"
+   ]
+  },
+  {
+   "file": "tests/examples/encodings_utf16le.las",
+   "synthetic": false,
+   "status": "FAIL",
+   "detail": [
+    "only one library failed: lasio=LASHeaderError: Line 4 (section ~\u0000V\u0000E\u0000R\u0000S\u0000I\u0000O\u0000N\u0000 \u0000I\u0000N\u0000F\u0000O\u0000R\u0000M\u0000A\u0000T\u0000I\u0000O\u0000N\u0000): \"\u0000~\u0000W\u0000E\u0000L\u0000L\u0000 \u0000\u00ba\u0000\u0178\u001dL\u001d,\u001dD\u0001 \u0000B\u0000L\u0000O\u0000C\u0000K\u0000\" lasio-rs=ok"
+   ]
+  },
+  {
+   "file": "tests/examples/encodings_utf16lebom.las",
+   "synthetic": false,
+   "status": "FAIL",
+   "detail": [
+    "only one library failed: lasio=KeyError: 'No ~ sections found. Is this a LAS file?' lasio-rs=ok"
+   ]
+  },
+  {
+   "file": "tests/examples/encodings_utf8.las",
+   "synthetic": false,
+   "status": "FAIL",
+   "detail": [
+    "mnemonics differ: ['DEPT', 'DT', '\u00c2\u00ba\u00c1\u00b6\u0178\u00c1\u039c\u0152\u00c1\u00b4\u00ac\u00c5\u201e', 'NPHI', 'SFLU', 'SFLA'] vs ['DEPT', 'DT', '\u00ba\u1d9f\u1d4c\u1d2c\u0143', 'NPHI', 'SFLU', 'SFLA']"
+   ],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/encodings_utf8wbom.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/excess_curves.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2,
+   "curves": 6
+  },
+  {
+   "file": "tests/examples/header_only.las",
+   "synthetic": false,
+   "status": "WARN",
+   "detail": [
+    "write failed in one library only: lasio=IndexError: index -1 is out of bounds for axis 0 with size 0 lasio-rs=ok"
+   ],
+   "rows": 0,
+   "curves": 21
+  },
+  {
+   "file": "tests/examples/index_null.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 4
+  },
+  {
+   "file": "tests/examples/issue79.las",
+   "synthetic": false,
+   "status": "WARN",
+   "detail": [
+    "write failed in one library only: lasio=IndexError: index -1 is out of bounds for axis 0 with size 0 lasio-rs=ok"
+   ],
+   "rows": 0,
+   "curves": 6
+  },
+  {
+   "file": "tests/examples/issue83.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2,
+   "curves": 6
+  },
+  {
+   "file": "tests/examples/issue92.las",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: LASHeaderError: Line 38 (section ~CURVE INFORMATION): \"-----------------------------------------------------------------------------\"",
+    "lasio-rs: LAS header error: Line 38 (section ~CURVE INFORMATION): \"-----------------------------------------------------------------------------\""
+   ]
+  },
+  {
+   "file": "tests/examples/lasio_issue_271.las",
+   "synthetic": false,
+   "status": "WARN",
+   "detail": [
+    "re-read of written output failed: ValueError: Cannot reshape ~A data size (17,) into 3 columns"
+   ],
+   "rows": 5,
+   "curves": 3
+  },
+  {
+   "file": "tests/examples/logging_levels.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 29095,
+   "curves": 18
+  },
+  {
+   "file": "tests/examples/missing_a_section.las",
+   "synthetic": false,
+   "status": "WARN",
+   "detail": [
+    "write failed in one library only: lasio=IndexError: index -1 is out of bounds for axis 0 with size 0 lasio-rs=ok"
+   ],
+   "rows": 0,
+   "curves": 1
+  },
+  {
+   "file": "tests/examples/missing_null.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/missing_vers.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/missing_wrap.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/mnemonic_case.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 7
+  },
+  {
+   "file": "tests/examples/mnemonic_duplicate.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/mnemonic_duplicate2.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/mnemonic_good.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/mnemonic_leading_period.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/mnemonic_missing.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/mnemonic_missing_multiple.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/multi_channel.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5,
+   "curves": 15
+  },
+  {
+   "file": "tests/examples/multi_channel_natural_sorting.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5,
+   "curves": 15
+  },
+  {
+   "file": "tests/examples/multi_channel_out_of_order.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5,
+   "curves": 15
+  },
+  {
+   "file": "tests/examples/non-standard-header-section.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/non-standard-header-sections.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/not_a_las_file.las",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: KeyError: 'No ~ sections found. Is this a LAS file?'",
+    "lasio-rs: key error: No ~ sections found. Is this a LAS file?"
+   ]
+  },
+  {
+   "file": "tests/examples/null_policy_(null).las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/null_policy_-999.25.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/null_policy_9999.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/null_policy_ERR.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/null_policy_dashes.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/null_policy_ind.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10,
+   "curves": 4
+  },
+  {
+   "file": "tests/examples/null_policy_runon.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5,
+   "curves": 7
+  },
+  {
+   "file": "tests/examples/sample.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/sample_2.1.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/sample_TVD.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/sample_bracketed_units.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/sample_curve_units.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/sample_cyrillic_depth_unit.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/sample_issue105_a.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 5
+  },
+  {
+   "file": "tests/examples/sample_issue105_b.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 5
+  },
+  {
+   "file": "tests/examples/sample_issue105_c.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 9
+  },
+  {
+   "file": "tests/examples/sample_lastcolblanked.las",
+   "synthetic": false,
+   "status": "BOTH-FAIL",
+   "detail": [
+    "lasio: ValueError: Cannot reshape ~A data size (23,) into 8 columns",
+    "lasio-rs: LAS data error: Cannot reshape ~A data size (23,) into 8 columns"
+   ]
+  },
+  {
+   "file": "tests/examples/sample_null.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/sample_rev.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/sample_str_in_data.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 4
+  },
+  {
+   "file": "tests/examples/sample_write_empty_params.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/sample_write_sect_widths.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/sample_write_sect_widths_12.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/sample_write_sect_widths_20_narrow.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/sample_write_sect_widths_20_wide.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/single_step_20.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 1,
+   "curves": 8
+  },
+  {
+   "file": "tests/examples/skip_data_section_comments.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 4,
+   "curves": 6
+  },
+  {
+   "file": "tests/examples/sparse_curves.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3,
+   "curves": 8
+  }
+ ],
+ "pass": 101,
+ "warn": 8,
+ "fail": 8,
+ "both_fail": 20
+}

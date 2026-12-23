@@ -208,6 +208,37 @@ A differential harness (`examples/lasdump.rs` + `tools/differential/compare.py`)
 compares parsing, data and written output against Python lasio for every
 example file; it requires a local Python environment with lasio installed.
 
+
+## BENCHMARKS
+
+Speed and memory comparison of lasio-rs against Python lasio 0.34, measured on Windows
+(AMD Ryzen 9 5900HS, 16 logical cores, 15.4 GB RAM), **under background load** (total CPU
+load about 78-80 % at the start, about 1-2 % at the end), power plan "Silent" on AC.
+Inputs: the 708 real public KGS Kansas LAS files (read in place), lasio's own example files,
+and seeded synthetic LAS 2.0 files (depth + 15 curves). Default options on both sides.
+3 repeats x 2 interleaved rounds (6 samples each); speedup = lasio median / lasio-rs median.
+Harness, method and full details: [benchmarks/README.md](benchmarks/README.md);
+results: [benchmarks/results/table.md](benchmarks/results/table.md).
+
+| Workload | lasio median (s) | lasio-rs median (s) | Speedup |
+|---|---:|---:|---:|
+| read Kansas (708 files, 207.5 MB) | 71.44 | 5.64 | **12.7x** |
+| write Kansas (708 files) | 55.23 | 19.76 | 2.8x |
+| read lasio examples (105 files, 9.1 MB) | 2.12 | 0.27 | 8.0x |
+| read synthetic 1 MB | 0.076 | 0.023 | 3.3x |
+| read synthetic 10 MB | 0.84 | 0.26 | 3.2x |
+| read synthetic 100 MB | 9.59 | 4.05 | 2.4x |
+| read synthetic 10 MB wrapped | 3.62 | 0.81 | 4.5x |
+| write synthetic 1 MB | 0.34 | 0.12 | 2.9x |
+| write synthetic 10 MB | 3.41 | 1.15 | 3.0x |
+| write synthetic 100 MB | 33.99 | 11.93 | 2.8x |
+| cold process, read synthetic 10 MB (incl. startup) | 0.95 | 0.24 | 3.9x |
+
+Peak memory: read synthetic 100 MB, lasio 1036 MB vs lasio-rs 518 MB; one pass over the
+Kansas files, lasio 62 MB vs lasio-rs 19 MB. Written files were byte-identical between the
+two libraries for all synthetic writes and all 708 Kansas writes. Single machine, single run
+under background load; rerun on an idle machine for final numbers.
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Original lasio code copyright (c) 2013-2020 Kent

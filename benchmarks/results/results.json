@@ -1,0 +1,1036 @@
+{
+ "env": {
+  "date": "2026-12-22 21:21:51 -0600",
+  "os": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "cpu": "AMD Ryzen 9 5900HS with Radeon Graphics",
+  "logical_cores": 16,
+  "ram_gb": 15.4,
+  "python": "3.15.2",
+  "python_exe": "C:\\Users\\prest\\Claude Code Folders\\lasio-rs-bench-2026-12-22\\.venv-bench\\Scripts\\python.exe",
+  "lasio": "0.34",
+  "numpy": "2.5.5",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "rust_bin": "target\\release\\examples\\lasio_bench.exe",
+  "git_commit": "e76cd194c3b8b8f304ba07450a94462cc48e03cd",
+  "git_dirty": true,
+  "power_plan_raw": "Power Scheme GUID: 64a64f24-65b9-4b56-befd-5ec1eaced9b3  (Silent)",
+  "power_plan": "Silent",
+  "power_status": {
+   "PowerLineStatus": 1,
+   "BatteryChargeStatus": 9,
+   "BatteryLifePercent": 0.72
+  },
+  "battery": {
+   "BatteryStatus": 2,
+   "EstimatedChargeRemaining": 71
+  }
+ },
+ "load_before": {
+  "label": "before",
+  "total_cpu_percent_samples": [
+   "79.7",
+   "77.5",
+   "78.2"
+  ],
+  "top_processes_by_cpu_time": [
+   "keybed              18832 4988.8",
+   "Grok Bot            17268 3741.5",
+   "python              26528 2311.7",
+   "Grok Bot             4152   1783",
+   "Grok Bot            15552 1181.4",
+   "AcPowerNotification 10432 1114.9",
+   "chrome              15312    994",
+   "1Password           16796  967.8"
+  ],
+  "source": "powershell (CPUsec = cumulative CPU time, not current %)"
+ },
+ "load_after": {
+  "label": "after",
+  "total_cpu_percent_samples": [
+   "1.3",
+   "2.3",
+   "0.9"
+  ],
+  "top_processes_by_cpu_time": [
+   "keybed              18832 5020.1",
+   "Grok Bot            17268 3774.6",
+   "Grok Bot             4152 1798.8",
+   "Grok Bot            15552 1188.7",
+   "AcPowerNotification 10432 1124.4",
+   "chrome              15312 1002.8",
+   "1Password           16796  975.2",
+   "python               9184    768"
+  ],
+  "source": "powershell (CPUsec = cumulative CPU time, not current %)"
+ },
+ "power_after": {
+  "power_plan_raw": "Power Scheme GUID: 64a64f24-65b9-4b56-befd-5ec1eaced9b3  (Silent)",
+  "power_plan": "Silent",
+  "power_status": {
+   "PowerLineStatus": 1,
+   "BatteryChargeStatus": 1,
+   "BatteryLifePercent": 0.79
+  },
+  "battery": {
+   "BatteryStatus": 2,
+   "EstimatedChargeRemaining": 79
+  }
+ },
+ "settings": {
+  "repeats_per_invocation": 3,
+  "rounds": 2,
+  "warmup": 1,
+  "cold_repeats": 5,
+  "mem_repeats": 3
+ },
+ "sanity_check": {
+  "pass": 101,
+  "warn": 8,
+  "fail": 8,
+  "both_fail": 20
+ },
+ "examples": {
+  "total": 133,
+  "timed_common": 105,
+  "lasio_failed": [
+   {
+    "file": "tests/examples/3.0/0-d Array #1 (MS).las",
+    "error": "TypeError: iteration over a 0-d array"
+   },
+   {
+    "file": "tests/examples/3.0/0-d Array #2 (MS).las",
+    "error": "TypeError: iteration over a 0-d array"
+   },
+   {
+    "file": "tests/examples/3.0/0-d Array #3 (MS).las",
+    "error": "TypeError: iteration over a 0-d array"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #1 (MS).LAS",
+    "error": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #12 (SS).LAS",
+    "error": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #13 (SS).LAS",
+    "error": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #14 (SS).LAS",
+    "error": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #15 (SS).LAS",
+    "error": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #16 (SS).LAS",
+    "error": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #2 (MS).LAS",
+    "error": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #3 (MS).LAS",
+    "error": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #4 (MS).LAS",
+    "error": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #5 (MS).LAS",
+    "error": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #6 (SS).LAS",
+    "error": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #7 (SS).LAS",
+    "error": "ValueError: Cannot reshape ~A data size (5075,) into 31 columns"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #9 (SS).LAS",
+    "error": "ValueError: Cannot reshape ~A data size (4930,) into 30 columns"
+   },
+   {
+    "file": "tests/examples/3.0/Reshape Error #1 (SS).las",
+    "error": "ValueError: Cannot reshape ~A data size (2406,) into 7 columns"
+   },
+   {
+    "file": "tests/examples/3.0/Reshape Error #2 (SS).las",
+    "error": "ValueError: Cannot reshape ~A data size (2139,) into 24 columns"
+   },
+   {
+    "file": "tests/examples/3.0/Reshape Error #3 (SS).las",
+    "error": "ValueError: Cannot reshape ~A data size (1116,) into 13 columns"
+   },
+   {
+    "file": "tests/examples/dodgy_param_sect.las",
+    "error": "LASHeaderError: Line 31 (section ~PARAMETER INFORMATION): \"DEPTH     DT       RHOB     NPHI     SFLU     SFLA      ILM      ILD\""
+   },
+   {
+    "file": "tests/examples/encodings_utf16be.las",
+    "error": "KeyError: 'No ~ sections found. Is this a LAS file?'"
+   },
+   {
+    "file": "tests/examples/encodings_utf16bebom.las",
+    "error": "KeyError: 'No ~ sections found. Is this a LAS file?'"
+   },
+   {
+    "file": "tests/examples/encodings_utf16le.las",
+    "error": "LASHeaderError: Line 4 (section ~\u0000V\u0000E\u0000R\u0000S\u0000I\u0000O\u0000N\u0000 \u0000I\u0000N\u0000F\u0000O\u0000R\u0000M\u0000A\u0000T\u0000I\u0000O\u0000N\u0000): \"\u0000~\u0000W\u0000E\u0000L\u0000L\u0000 \u0000\u00ba\u0000\u0178\u001dL\u001d,\u001dD\u0001 \u0000B\u0000L\u0000O\u0000C\u0000K\u0000\""
+   },
+   {
+    "file": "tests/examples/encodings_utf16lebom.las",
+    "error": "KeyError: 'No ~ sections found. Is this a LAS file?'"
+   },
+   {
+    "file": "tests/examples/issue92.las",
+    "error": "LASHeaderError: Line 38 (section ~CURVE INFORMATION): \"-----------------------------------------------------------------------------\""
+   },
+   {
+    "file": "tests/examples/not_a_las_file.las",
+    "error": "KeyError: 'No ~ sections found. Is this a LAS file?'"
+   },
+   {
+    "file": "tests/examples/sample_lastcolblanked.las",
+    "error": "ValueError: Cannot reshape ~A data size (23,) into 8 columns"
+   }
+  ],
+  "lasio_rs_failed": [
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #1 (MS).LAS",
+    "error": "index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #12 (SS).LAS",
+    "error": "index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #13 (SS).LAS",
+    "error": "index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #14 (SS).LAS",
+    "error": "index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #15 (SS).LAS",
+    "error": "index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #16 (SS).LAS",
+    "error": "index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #2 (MS).LAS",
+    "error": "index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #3 (MS).LAS",
+    "error": "index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #4 (MS).LAS",
+    "error": "index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #5 (MS).LAS",
+    "error": "index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #6 (SS).LAS",
+    "error": "index error: too many indices for array: data present but no columns expected (no curve definitions and an inconsistent column count)"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #7 (SS).LAS",
+    "error": "LAS data error: Cannot reshape ~A data size (5075,) into 31 columns"
+   },
+   {
+    "file": "tests/examples/3.0/Curve-Param Error #9 (SS).LAS",
+    "error": "LAS data error: Cannot reshape ~A data size (4930,) into 30 columns"
+   },
+   {
+    "file": "tests/examples/3.0/Reshape Error #1 (SS).las",
+    "error": "LAS data error: Cannot reshape ~A data size (2406,) into 7 columns"
+   },
+   {
+    "file": "tests/examples/3.0/Reshape Error #2 (SS).las",
+    "error": "LAS data error: Cannot reshape ~A data size (2139,) into 24 columns"
+   },
+   {
+    "file": "tests/examples/3.0/Reshape Error #3 (SS).las",
+    "error": "LAS data error: Cannot reshape ~A data size (1116,) into 13 columns"
+   },
+   {
+    "file": "tests/examples/dodgy_param_sect.las",
+    "error": "LAS header error: Line 31 (section ~PARAMETER INFORMATION): \"DEPTH     DT       RHOB     NPHI     SFLU     SFLA      ILM      ILD\""
+   },
+   {
+    "file": "tests/examples/issue92.las",
+    "error": "LAS header error: Line 38 (section ~CURVE INFORMATION): \"-----------------------------------------------------------------------------\""
+   },
+   {
+    "file": "tests/examples/not_a_las_file.las",
+    "error": "key error: No ~ sections found. Is this a LAS file?"
+   },
+   {
+    "file": "tests/examples/sample_lastcolblanked.las",
+    "error": "LAS data error: Cannot reshape ~A data size (23,) into 8 columns"
+   }
+  ],
+  "only_lasio_ok": [],
+  "only_lasio_rs_ok": [
+   "tests/examples/3.0/0-d Array #1 (MS).las",
+   "tests/examples/3.0/0-d Array #2 (MS).las",
+   "tests/examples/3.0/0-d Array #3 (MS).las",
+   "tests/examples/encodings_utf16be.las",
+   "tests/examples/encodings_utf16bebom.las",
+   "tests/examples/encodings_utf16le.las",
+   "tests/examples/encodings_utf16lebom.las"
+  ],
+  "data_mismatch_excluded": [
+   "tests/examples/3.0/0-d Array #1 (MS).las",
+   "tests/examples/3.0/0-d Array #2 (MS).las",
+   "tests/examples/3.0/0-d Array #3 (MS).las",
+   "tests/examples/encodings_utf16be.las",
+   "tests/examples/encodings_utf16bebom.las",
+   "tests/examples/encodings_utf16le.las",
+   "tests/examples/encodings_utf16lebom.las",
+   "tests/examples/encodings_utf8.las"
+  ],
+  "common_bytes": 9051709
+ },
+ "kansas": {
+  "requested_dir_tail": "kgs-kansas/cleaned",
+  "total_found": 708,
+  "header_skipped": [],
+  "candidates": 708,
+  "lasio_parsed": 708,
+  "lasio_rs_parsed": 708,
+  "lasio_failed": [],
+  "lasio_rs_failed": [],
+  "parsed_by_both": 708,
+  "check": {
+   "pass": 708,
+   "warn": 0,
+   "fail": 0,
+   "both_fail": 0
+  },
+  "mismatch_excluded": [],
+  "timed_files": 708,
+  "timed_bytes": 207503769
+ },
+ "workloads": [
+  {
+   "key": "examples",
+   "title": "read examples (105 files)",
+   "mode": "examples",
+   "input_bytes": 9051709,
+   "meta": {},
+   "lasio": {
+    "n": 6,
+    "median": 2.1182712499867193,
+    "min": 1.8125262000248767,
+    "max": 2.660154000041075,
+    "mean": 2.1482730833328483,
+    "stdev": 0.29299896828379923,
+    "samples": [
+     1.8125262000248767,
+     1.9520422999630682,
+     2.0559370000264607,
+     2.180605499946978,
+     2.228373499994632,
+     2.660154000041075
+    ]
+   },
+   "lasio-rs": {
+    "n": 6,
+    "median": 0.26559675,
+    "min": 0.252136,
+    "max": 0.4475975,
+    "mean": 0.31467388333333335,
+    "stdev": 0.08638066045446553,
+    "samples": [
+     0.252136,
+     0.2561742,
+     0.2607558,
+     0.2704377,
+     0.4009421,
+     0.4475975
+    ]
+   },
+   "speedup_median": 7.975516454876497,
+   "speedup_min": 7.188684678208889
+  },
+  {
+   "key": "read_1mb",
+   "title": "read synthetic 1 MB",
+   "mode": "read",
+   "input_bytes": 1001621,
+   "meta": {
+    "lasio-rs": {
+     "rows": 5649,
+     "curves": 16
+    },
+    "lasio": {
+     "rows": 5649,
+     "curves": 16
+    }
+   },
+   "lasio": {
+    "n": 6,
+    "median": 0.0755110000318382,
+    "min": 0.06401580001693219,
+    "max": 0.13607340003363788,
+    "mean": 0.09115535001425694,
+    "stdev": 0.03358423065329489,
+    "samples": [
+     0.06401580001693219,
+     0.06493389996467158,
+     0.06745940004475415,
+     0.08356260001892224,
+     0.13088700000662357,
+     0.13607340003363788
+    ]
+   },
+   "lasio-rs": {
+    "n": 6,
+    "median": 0.022589400000000003,
+    "min": 0.022342,
+    "max": 0.0226891,
+    "mean": 0.022560733333333333,
+    "stdev": 0.00012029888888375765,
+    "samples": [
+     0.022342,
+     0.0225292,
+     0.0225646,
+     0.0226142,
+     0.0226253,
+     0.0226891
+    ]
+   },
+   "speedup_median": 3.3427625360495714,
+   "speedup_min": 2.8652672104973678
+  },
+  {
+   "key": "read_10mb",
+   "title": "read synthetic 10 MB",
+   "mode": "read",
+   "input_bytes": 10001717,
+   "meta": {
+    "lasio": {
+     "rows": 56497,
+     "curves": 16
+    },
+    "lasio-rs": {
+     "rows": 56497,
+     "curves": 16
+    }
+   },
+   "lasio": {
+    "n": 6,
+    "median": 0.8390542499837466,
+    "min": 0.7236883000005037,
+    "max": 1.2657696999958716,
+    "mean": 0.9100509166601114,
+    "stdev": 0.2048811439915587,
+    "samples": [
+     0.7236883000005037,
+     0.7605856999871321,
+     0.8137102000182495,
+     0.8643982999492437,
+     1.0321533000096679,
+     1.2657696999958716
+    ]
+   },
+   "lasio-rs": {
+    "n": 6,
+    "median": 0.25959305,
+    "min": 0.2266332,
+    "max": 0.3815839,
+    "mean": 0.28400434999999996,
+    "stdev": 0.06518307297986954,
+    "samples": [
+     0.2266332,
+     0.2289853,
+     0.2505698,
+     0.2686163,
+     0.3476376,
+     0.3815839
+    ]
+   },
+   "speedup_median": 3.232190730775522,
+   "speedup_min": 3.1932139686528878
+  },
+  {
+   "key": "read_100mb",
+   "title": "read synthetic 100 MB",
+   "mode": "read",
+   "input_bytes": 100001615,
+   "meta": {
+    "lasio-rs": {
+     "rows": 564971,
+     "curves": 16
+    },
+    "lasio": {
+     "rows": 564971,
+     "curves": 16
+    }
+   },
+   "lasio": {
+    "n": 6,
+    "median": 9.591415949951624,
+    "min": 8.249275600013789,
+    "max": 15.039857499999925,
+    "mean": 10.98962346665212,
+    "stdev": 3.09502838604485,
+    "samples": [
+     8.249275600013789,
+     8.655476099986117,
+     9.476694399956614,
+     9.706137499946635,
+     14.810299700009637,
+     15.039857499999925
+    ]
+   },
+   "lasio-rs": {
+    "n": 6,
+    "median": 4.054717849999999,
+    "min": 2.8268646,
+    "max": 4.8076995,
+    "mean": 3.906231883333333,
+    "stdev": 0.9479227336935925,
+    "samples": [
+     2.8268646,
+     2.946282,
+     3.4057052,
+     4.7037305,
+     4.7471095,
+     4.8076995
+    ]
+   },
+   "speedup_median": 2.365495283463836,
+   "speedup_min": 2.9181714610645977
+  },
+  {
+   "key": "write_1mb",
+   "title": "write synthetic 1 MB",
+   "mode": "write",
+   "input_bytes": 1001621,
+   "meta": {
+    "lasio": {
+     "out_bytes": 1007106
+    },
+    "lasio-rs": {
+     "out_bytes": 1007106
+    }
+   },
+   "lasio": {
+    "n": 6,
+    "median": 0.33684944998822175,
+    "min": 0.3190586999990046,
+    "max": 0.3854789999895729,
+    "mean": 0.3454484333342407,
+    "stdev": 0.024454087078211777,
+    "samples": [
+     0.3190586999990046,
+     0.3314556000404991,
+     0.33240750001277775,
+     0.34129139996366575,
+     0.362998399999924,
+     0.3854789999895729
+    ]
+   },
+   "lasio-rs": {
+    "n": 6,
+    "median": 0.11707105,
+    "min": 0.1102825,
+    "max": 0.1247274,
+    "mean": 0.11709365,
+    "stdev": 0.005218559971007328,
+    "samples": [
+     0.1102825,
+     0.1136533,
+     0.1145638,
+     0.1195783,
+     0.1197566,
+     0.1247274
+    ]
+   },
+   "speedup_median": 2.8773078398820355,
+   "speedup_min": 2.8931036202389735
+  },
+  {
+   "key": "write_10mb",
+   "title": "write synthetic 10 MB",
+   "mode": "write",
+   "input_bytes": 10001717,
+   "meta": {
+    "lasio-rs": {
+     "out_bytes": 10058050
+    },
+    "lasio": {
+     "out_bytes": 10058050
+    }
+   },
+   "lasio": {
+    "n": 6,
+    "median": 3.406876899971394,
+    "min": 3.3782573000062257,
+    "max": 3.4784650999936275,
+    "mean": 3.4164383833218985,
+    "stdev": 0.03878337367887883,
+    "samples": [
+     3.3782573000062257,
+     3.3823651999700814,
+     3.4046005999553017,
+     3.409153199987486,
+     3.4457889000186697,
+     3.4784650999936275
+    ]
+   },
+   "lasio-rs": {
+    "n": 6,
+    "median": 1.15181595,
+    "min": 1.1056427,
+    "max": 1.1649023,
+    "mean": 1.1400419666666666,
+    "stdev": 0.026567238241237412,
+    "samples": [
+     1.1056427,
+     1.1071924,
+     1.1489496,
+     1.1546823,
+     1.1588825,
+     1.1649023
+    ]
+   },
+   "speedup_median": 2.9578309798291937,
+   "speedup_min": 3.0554692759299416
+  },
+  {
+   "key": "write_100mb",
+   "title": "write synthetic 100 MB",
+   "mode": "write",
+   "input_bytes": 100001615,
+   "meta": {
+    "lasio": {
+     "out_bytes": 101055393
+    },
+    "lasio-rs": {
+     "out_bytes": 101055393
+    }
+   },
+   "lasio": {
+    "n": 6,
+    "median": 33.99109495000448,
+    "min": 28.56991389999166,
+    "max": 34.38998330000322,
+    "mean": 33.1563415999893,
+    "stdev": 2.2599667729880055,
+    "samples": [
+     28.56991389999166,
+     33.71103319997201,
+     33.94090079999296,
+     34.041289100016,
+     34.28492929995991,
+     34.38998330000322
+    ]
+   },
+   "lasio-rs": {
+    "n": 6,
+    "median": 11.92746275,
+    "min": 11.723612,
+    "max": 13.0278693,
+    "mean": 12.115447916666668,
+    "stdev": 0.5093461098774054,
+    "samples": [
+     11.723612,
+     11.7498964,
+     11.7571667,
+     12.0977588,
+     12.3363843,
+     13.0278693
+    ]
+   },
+   "speedup_median": 2.849817740994788,
+   "speedup_min": 2.436954916282769
+  },
+  {
+   "key": "read_wrapped",
+   "title": "read synthetic 10 MB wrapped",
+   "mode": "read",
+   "input_bytes": 10171214,
+   "meta": {
+    "lasio-rs": {
+     "rows": 56497,
+     "curves": 16
+    },
+    "lasio": {
+     "rows": 56497,
+     "curves": 16
+    }
+   },
+   "lasio": {
+    "n": 6,
+    "median": 3.6216038500133436,
+    "min": 3.6006458000047132,
+    "max": 3.729812400008086,
+    "mean": 3.6507686333400975,
+    "stdev": 0.062416447092398436,
+    "samples": [
+     3.6006458000047132,
+     3.602474700019229,
+     3.6036082000355236,
+     3.6395994999911636,
+     3.7284711999818683,
+     3.729812400008086
+    ]
+   },
+   "lasio-rs": {
+    "n": 6,
+    "median": 0.8102424,
+    "min": 0.7447483,
+    "max": 1.1409279,
+    "mean": 0.86983275,
+    "stdev": 0.15872899082665085,
+    "samples": [
+     0.7447483,
+     0.7484061,
+     0.7552843,
+     0.8652005,
+     0.9644294,
+     1.1409279
+    ]
+   },
+   "speedup_median": 4.469778241688344,
+   "speedup_min": 4.834715030574374
+  },
+  {
+   "key": "read_kansas",
+   "title": "read Kansas (708 files)",
+   "mode": "kread",
+   "input_bytes": 207503769,
+   "meta": {
+    "lasio": {
+     "parsed": 708,
+     "failed": 0
+    },
+    "lasio-rs": {
+     "parsed": 708,
+     "failed": 0
+    }
+   },
+   "lasio": {
+    "n": 6,
+    "median": 71.43884894999792,
+    "min": 71.13445040001534,
+    "max": 71.795752099948,
+    "mean": 71.45061484999799,
+    "stdev": 0.26524536751705713,
+    "samples": [
+     71.13445040001534,
+     71.24385750002693,
+     71.28209739999147,
+     71.59560050000437,
+     71.65193120000185,
+     71.795752099948
+    ]
+   },
+   "lasio-rs": {
+    "n": 6,
+    "median": 5.641572249999999,
+    "min": 5.5836822,
+    "max": 5.7408117,
+    "mean": 5.648885766666666,
+    "stdev": 0.05445108448241111,
+    "samples": [
+     5.5836822,
+     5.6134071,
+     5.6313197,
+     5.6518248,
+     5.6722691,
+     5.7408117
+    ]
+   },
+   "speedup_median": 12.6629325628149,
+   "speedup_min": 12.739702556856717
+  },
+  {
+   "key": "write_kansas",
+   "title": "write Kansas (708 files)",
+   "mode": "kwrite",
+   "input_bytes": 207503769,
+   "meta": {
+    "lasio-rs": {
+     "objects": 708,
+     "out_bytes": 237332288,
+     "read_failed": 0,
+     "write_failed": 0
+    },
+    "lasio": {
+     "objects": 708,
+     "out_bytes": 237332288,
+     "read_failed": 0,
+     "write_failed": 0
+    }
+   },
+   "lasio": {
+    "n": 6,
+    "median": 55.23448019998614,
+    "min": 55.123136700014584,
+    "max": 56.66348829999333,
+    "mean": 55.456676883331966,
+    "stdev": 0.597205495648274,
+    "samples": [
+     55.123136700014584,
+     55.14328050002223,
+     55.182841199974064,
+     55.28611919999821,
+     55.341195399989374,
+     56.66348829999333
+    ]
+   },
+   "lasio-rs": {
+    "n": 6,
+    "median": 19.75914595,
+    "min": 19.6773527,
+    "max": 19.9122379,
+    "mean": 19.783820950000003,
+    "stdev": 0.09075234808587043,
+    "samples": [
+     19.6773527,
+     19.7247068,
+     19.7350999,
+     19.783192,
+     19.8703364,
+     19.9122379
+    ]
+   },
+   "speedup_median": 2.7953880364948738,
+   "speedup_min": 2.8013492231612327
+  }
+ ],
+ "cold": [
+  {
+   "label": "fresh process, read synthetic 10 MB (incl. startup/import)",
+   "file": "benchmarks/data/synth_10mb.las",
+   "lasio": {
+    "n": 5,
+    "median": 0.9519913999829441,
+    "min": 0.9457295999745838,
+    "max": 0.9702564000035636,
+    "mean": 0.9544237799942493,
+    "stdev": 0.009264084972087428,
+    "samples": [
+     0.9457295999745838,
+     0.9519250000012107,
+     0.9519913999829441,
+     0.9522165000089444,
+     0.9702564000035636
+    ]
+   },
+   "lasio-rs": {
+    "n": 5,
+    "median": 0.24432070000329986,
+    "min": 0.24258069996722043,
+    "max": 0.2784331000293605,
+    "mean": 0.25230089999968186,
+    "stdev": 0.015130277359690516,
+    "samples": [
+     0.24258069996722043,
+     0.24366370000643656,
+     0.24432070000329986,
+     0.25250629999209195,
+     0.2784331000293605
+    ]
+   },
+   "speedup_median": 3.8964827784550646
+  },
+  {
+   "label": "fresh process, read tiny sample.las (startup baseline)",
+   "file": "tests/examples/sample.las",
+   "lasio": {
+    "n": 5,
+    "median": 0.2672045999788679,
+    "min": 0.26576829998521134,
+    "max": 0.27169829997001216,
+    "mean": 0.2681123599759303,
+    "stdev": 0.002423666085699511,
+    "samples": [
+     0.26576829998521134,
+     0.26648529997328296,
+     0.2672045999788679,
+     0.26940529997227713,
+     0.27169829997001216
+    ]
+   },
+   "lasio-rs": {
+    "n": 5,
+    "median": 0.017036599980201572,
+    "min": 0.014534299960359931,
+    "max": 0.018981799948960543,
+    "mean": 0.016508239961694926,
+    "stdev": 0.001907886608588205,
+    "samples": [
+     0.014534299960359931,
+     0.014627199969254434,
+     0.017036599980201572,
+     0.01736129994969815,
+     0.018981799948960543
+    ]
+   },
+   "speedup_median": 15.684150610414603
+  }
+ ],
+ "memory": [
+  {
+   "label": "baseline: tiny sample.las",
+   "file": "tests/examples/sample.las",
+   "lasio": {
+    "peak_bytes": [
+     34897920,
+     34955264,
+     34947072
+    ],
+    "median_mb": 33.328125,
+    "processes_first_run": [
+     {
+      "exe": "python.exe",
+      "peak_mb": 4.6
+     },
+     {
+      "exe": "python.exe",
+      "peak_mb": 33.3
+     }
+    ]
+   },
+   "lasio-rs": {
+    "peak_bytes": [
+     7450624,
+     7450624,
+     7348224
+    ],
+    "median_mb": 7.10546875,
+    "processes_first_run": [
+     {
+      "exe": "lasio_bench.exe",
+      "peak_mb": 7.1
+     }
+    ]
+   },
+   "ratio": 4.690489279824079
+  },
+  {
+   "label": "read synthetic 100 MB",
+   "file": "benchmarks/data/synth_100mb.las",
+   "lasio": {
+    "peak_bytes": [
+     1087246336,
+     1086119936,
+     1085931520
+    ],
+    "median_mb": 1035.8046875,
+    "processes_first_run": [
+     {
+      "exe": "python.exe",
+      "peak_mb": 4.6
+     },
+     {
+      "exe": "python.exe",
+      "peak_mb": 1036.9
+     }
+    ]
+   },
+   "lasio-rs": {
+    "peak_bytes": [
+     543023104,
+     543293440,
+     543440896
+    ],
+    "median_mb": 518.125,
+    "processes_first_run": [
+     {
+      "exe": "lasio_bench.exe",
+      "peak_mb": 517.9
+     }
+    ]
+   },
+   "ratio": 1.9991405307599517
+  },
+  {
+   "label": "read Kansas (708 files, one pass; files are freed one by one)",
+   "file": null,
+   "lasio": {
+    "peak_bytes": [
+     64954368,
+     66248704,
+     65449984
+    ],
+    "median_mb": 62.41796875,
+    "processes_first_run": [
+     {
+      "exe": "python.exe",
+      "peak_mb": 4.6
+     },
+     {
+      "exe": "python.exe",
+      "peak_mb": 61.9
+     }
+    ]
+   },
+   "lasio-rs": {
+    "peak_bytes": [
+     19755008,
+     19808256,
+     19804160
+    ],
+    "median_mb": 18.88671875,
+    "processes_first_run": [
+     {
+      "exe": "lasio_bench.exe",
+      "peak_mb": 18.8
+     }
+    ]
+   },
+   "ratio": 3.304860392967942
+  }
+ ],
+ "synthetic": {
+  "synth_1mb.las": {
+   "rows": 5649,
+   "curves": 16,
+   "bytes": 1001621,
+   "wrap": false,
+   "seed": 20260101
+  },
+  "synth_10mb.las": {
+   "rows": 56497,
+   "curves": 16,
+   "bytes": 10001717,
+   "wrap": false,
+   "seed": 20260101
+  },
+  "synth_100mb.las": {
+   "rows": 564971,
+   "curves": 16,
+   "bytes": 100001615,
+   "wrap": false,
+   "seed": 20260101
+  },
+  "synth_10mb_wrapped.las": {
+   "rows": 56497,
+   "curves": 16,
+   "bytes": 10171214,
+   "wrap": true,
+   "seed": 20260101
+  }
+ }
+}

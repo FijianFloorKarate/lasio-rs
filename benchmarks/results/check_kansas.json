@@ -1,0 +1,5672 @@
+{
+ "results": [
+  {
+   "file": "15007000080000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9805,
+   "curves": 3
+  },
+  {
+   "file": "15007000210000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9553,
+   "curves": 2
+  },
+  {
+   "file": "15007000290000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10057,
+   "curves": 3
+  },
+  {
+   "file": "15007001400001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10535,
+   "curves": 3
+  },
+  {
+   "file": "15007001430000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10689,
+   "curves": 3
+  },
+  {
+   "file": "15007001750000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 181,
+   "curves": 3
+  },
+  {
+   "file": "15007001870000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11281,
+   "curves": 3
+  },
+  {
+   "file": "15007002080000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 161,
+   "curves": 3
+  },
+  {
+   "file": "15007002260001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3772,
+   "curves": 3
+  },
+  {
+   "file": "15007002270000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11001,
+   "curves": 2
+  },
+  {
+   "file": "15007003710000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10793,
+   "curves": 2
+  },
+  {
+   "file": "15007003860000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9221,
+   "curves": 2
+  },
+  {
+   "file": "15007004270000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10641,
+   "curves": 2
+  },
+  {
+   "file": "15007005200000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7585,
+   "curves": 2
+  },
+  {
+   "file": "15007005370000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10813,
+   "curves": 3
+  },
+  {
+   "file": "15007005580000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9081,
+   "curves": 2
+  },
+  {
+   "file": "15007005680001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9593,
+   "curves": 3
+  },
+  {
+   "file": "15007005720000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9661,
+   "curves": 2
+  },
+  {
+   "file": "15007005720001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2439,
+   "curves": 3
+  },
+  {
+   "file": "15007005730000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2001,
+   "curves": 2
+  },
+  {
+   "file": "15007006160000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 127,
+   "curves": 3
+  },
+  {
+   "file": "15007006200000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 81,
+   "curves": 2
+  },
+  {
+   "file": "15007010000000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10301,
+   "curves": 3
+  },
+  {
+   "file": "15007010090000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3041,
+   "curves": 2
+  },
+  {
+   "file": "15007010350002.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7809,
+   "curves": 3
+  },
+  {
+   "file": "15007010400001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9761,
+   "curves": 3
+  },
+  {
+   "file": "15007010420001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10801,
+   "curves": 3
+  },
+  {
+   "file": "15007010460001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5793,
+   "curves": 2
+  },
+  {
+   "file": "15007014980000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8301,
+   "curves": 2
+  },
+  {
+   "file": "15007014980001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9741,
+   "curves": 2
+  },
+  {
+   "file": "15007015790001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7201,
+   "curves": 3
+  },
+  {
+   "file": "15007016310001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10307,
+   "curves": 3
+  },
+  {
+   "file": "15007016590001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11641,
+   "curves": 2
+  },
+  {
+   "file": "15007017260001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10121,
+   "curves": 3
+  },
+  {
+   "file": "15007017390000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8861,
+   "curves": 2
+  },
+  {
+   "file": "15007017390001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11321,
+   "curves": 2
+  },
+  {
+   "file": "15007017670000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11241,
+   "curves": 2
+  },
+  {
+   "file": "15007100460001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10341,
+   "curves": 2
+  },
+  {
+   "file": "15007101660000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8305,
+   "curves": 2
+  },
+  {
+   "file": "15007103800000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10721,
+   "curves": 3
+  },
+  {
+   "file": "15007190390002.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10089,
+   "curves": 3
+  },
+  {
+   "file": "15007190510000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9506,
+   "curves": 3
+  },
+  {
+   "file": "15007200020000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 101,
+   "curves": 3
+  },
+  {
+   "file": "15007201680000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3761,
+   "curves": 2
+  },
+  {
+   "file": "15007202600000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9385,
+   "curves": 3
+  },
+  {
+   "file": "15007202910000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 65,
+   "curves": 2
+  },
+  {
+   "file": "15007205140000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 91,
+   "curves": 3
+  },
+  {
+   "file": "15007205520000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 1635,
+   "curves": 2
+  },
+  {
+   "file": "15007205540000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10961,
+   "curves": 3
+  },
+  {
+   "file": "15007206140000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 81,
+   "curves": 3
+  },
+  {
+   "file": "15007206210000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 131,
+   "curves": 2
+  },
+  {
+   "file": "15007206400001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10624,
+   "curves": 3
+  },
+  {
+   "file": "15007206460000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 91,
+   "curves": 3
+  },
+  {
+   "file": "15007206970000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9401,
+   "curves": 3
+  },
+  {
+   "file": "15007207080000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 81,
+   "curves": 3
+  },
+  {
+   "file": "15007207440000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 101,
+   "curves": 3
+  },
+  {
+   "file": "15007207480000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9421,
+   "curves": 3
+  },
+  {
+   "file": "15007208120001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8961,
+   "curves": 3
+  },
+  {
+   "file": "15007208450000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 91,
+   "curves": 3
+  },
+  {
+   "file": "15007209530001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3874,
+   "curves": 2
+  },
+  {
+   "file": "15007209600000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 101,
+   "curves": 3
+  },
+  {
+   "file": "15007209820000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2381,
+   "curves": 2
+  },
+  {
+   "file": "15007210000000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 91,
+   "curves": 3
+  },
+  {
+   "file": "15007210160000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 101,
+   "curves": 3
+  },
+  {
+   "file": "15007210170000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 111,
+   "curves": 3
+  },
+  {
+   "file": "15007210380000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3281,
+   "curves": 2
+  },
+  {
+   "file": "15007210530002.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8466,
+   "curves": 3
+  },
+  {
+   "file": "15007210700000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 111,
+   "curves": 3
+  },
+  {
+   "file": "15007210900000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5361,
+   "curves": 2
+  },
+  {
+   "file": "15007211330000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 101,
+   "curves": 3
+  },
+  {
+   "file": "15007211380000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10509,
+   "curves": 3
+  },
+  {
+   "file": "15007211720000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9961,
+   "curves": 3
+  },
+  {
+   "file": "15007211800000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9917,
+   "curves": 3
+  },
+  {
+   "file": "15007212260001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10081,
+   "curves": 3
+  },
+  {
+   "file": "15007212570001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10021,
+   "curves": 3
+  },
+  {
+   "file": "15007212950001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9774,
+   "curves": 3
+  },
+  {
+   "file": "15007213470000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3073,
+   "curves": 2
+  },
+  {
+   "file": "15007214060000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9741,
+   "curves": 2
+  },
+  {
+   "file": "15007215130000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11229,
+   "curves": 3
+  },
+  {
+   "file": "15007215220001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8252,
+   "curves": 3
+  },
+  {
+   "file": "15007216720000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7841,
+   "curves": 3
+  },
+  {
+   "file": "15007216870000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 81,
+   "curves": 3
+  },
+  {
+   "file": "15007217350000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5873,
+   "curves": 2
+  },
+  {
+   "file": "15007217900000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10041,
+   "curves": 3
+  },
+  {
+   "file": "15007218620000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2001,
+   "curves": 2
+  },
+  {
+   "file": "15007218930000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 121,
+   "curves": 3
+  },
+  {
+   "file": "15007219160000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10721,
+   "curves": 3
+  },
+  {
+   "file": "15007219820001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7871,
+   "curves": 3
+  },
+  {
+   "file": "15007220150000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10009,
+   "curves": 3
+  },
+  {
+   "file": "15007221000000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 111,
+   "curves": 3
+  },
+  {
+   "file": "15007221310000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9301,
+   "curves": 3
+  },
+  {
+   "file": "15007221530001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10201,
+   "curves": 3
+  },
+  {
+   "file": "15007221580000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 121,
+   "curves": 2
+  },
+  {
+   "file": "15007222390001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9532,
+   "curves": 3
+  },
+  {
+   "file": "15007222540001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9102,
+   "curves": 3
+  },
+  {
+   "file": "15007222570001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18001,
+   "curves": 3
+  },
+  {
+   "file": "15007223250002.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3857,
+   "curves": 3
+  },
+  {
+   "file": "15007223300000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 111,
+   "curves": 3
+  },
+  {
+   "file": "15007223660000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10029,
+   "curves": 3
+  },
+  {
+   "file": "15007223700000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7681,
+   "curves": 3
+  },
+  {
+   "file": "15007224120000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2001,
+   "curves": 2
+  },
+  {
+   "file": "15007224220000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9401,
+   "curves": 3
+  },
+  {
+   "file": "15007224340000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 12221,
+   "curves": 2
+  },
+  {
+   "file": "15007224370000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8385,
+   "curves": 3
+  },
+  {
+   "file": "15007224390000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7729,
+   "curves": 3
+  },
+  {
+   "file": "15007224480000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11821,
+   "curves": 2
+  },
+  {
+   "file": "15007224530000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9905,
+   "curves": 3
+  },
+  {
+   "file": "15007224540000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9265,
+   "curves": 3
+  },
+  {
+   "file": "15007224650000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8488,
+   "curves": 3
+  },
+  {
+   "file": "15007225030000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10481,
+   "curves": 3
+  },
+  {
+   "file": "15007225040000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10785,
+   "curves": 3
+  },
+  {
+   "file": "15007225060000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 111,
+   "curves": 3
+  },
+  {
+   "file": "15007225130000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10889,
+   "curves": 3
+  },
+  {
+   "file": "15007225200000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11125,
+   "curves": 3
+  },
+  {
+   "file": "15007225280000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10229,
+   "curves": 3
+  },
+  {
+   "file": "15007225660000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11393,
+   "curves": 3
+  },
+  {
+   "file": "15007225820000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11101,
+   "curves": 3
+  },
+  {
+   "file": "15007226170000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9481,
+   "curves": 2
+  },
+  {
+   "file": "15007226580000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9721,
+   "curves": 3
+  },
+  {
+   "file": "15007226910000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9701,
+   "curves": 3
+  },
+  {
+   "file": "15007227100000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9901,
+   "curves": 3
+  },
+  {
+   "file": "15007227350000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7533,
+   "curves": 3
+  },
+  {
+   "file": "15007227490000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 6042,
+   "curves": 3
+  },
+  {
+   "file": "15007227830000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10365,
+   "curves": 3
+  },
+  {
+   "file": "15007228320000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8043,
+   "curves": 3
+  },
+  {
+   "file": "15007228630000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10029,
+   "curves": 3
+  },
+  {
+   "file": "15007229180000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11049,
+   "curves": 2
+  },
+  {
+   "file": "15007229460000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8055,
+   "curves": 3
+  },
+  {
+   "file": "15007229790000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7971,
+   "curves": 3
+  },
+  {
+   "file": "15007229990001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9471,
+   "curves": 3
+  },
+  {
+   "file": "15007230160000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7917,
+   "curves": 3
+  },
+  {
+   "file": "15007230240000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10741,
+   "curves": 2
+  },
+  {
+   "file": "15007230240001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3297,
+   "curves": 3
+  },
+  {
+   "file": "15007230670000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9429,
+   "curves": 3
+  },
+  {
+   "file": "15007230690001.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2353,
+   "curves": 2
+  },
+  {
+   "file": "15007230840000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9441,
+   "curves": 3
+  },
+  {
+   "file": "15007230890000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10553,
+   "curves": 3
+  },
+  {
+   "file": "15007230950000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9208,
+   "curves": 3
+  },
+  {
+   "file": "15007231090000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2956,
+   "curves": 3
+  },
+  {
+   "file": "15007231210000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 3476,
+   "curves": 3
+  },
+  {
+   "file": "15007231610000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9971,
+   "curves": 3
+  },
+  {
+   "file": "15007232000000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10005,
+   "curves": 3
+  },
+  {
+   "file": "15007233370000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9719,
+   "curves": 3
+  },
+  {
+   "file": "15007233650000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9772,
+   "curves": 3
+  },
+  {
+   "file": "15007233670000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10681,
+   "curves": 2
+  },
+  {
+   "file": "15007233710000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9326,
+   "curves": 3
+  },
+  {
+   "file": "15007233730000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8834,
+   "curves": 3
+  },
+  {
+   "file": "15007233750000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9185,
+   "curves": 3
+  },
+  {
+   "file": "15007233800000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9876,
+   "curves": 3
+  },
+  {
+   "file": "15007233820000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9913,
+   "curves": 3
+  },
+  {
+   "file": "15007233840000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8647,
+   "curves": 3
+  },
+  {
+   "file": "15007233850000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9846,
+   "curves": 3
+  },
+  {
+   "file": "15007233860000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9402,
+   "curves": 3
+  },
+  {
+   "file": "15007233870000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9522,
+   "curves": 3
+  },
+  {
+   "file": "15007233890000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9945,
+   "curves": 3
+  },
+  {
+   "file": "15007233900000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10041,
+   "curves": 3
+  },
+  {
+   "file": "15007233920000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8624,
+   "curves": 3
+  },
+  {
+   "file": "15007233940000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9688,
+   "curves": 3
+  },
+  {
+   "file": "15007233950000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9278,
+   "curves": 3
+  },
+  {
+   "file": "15007233970000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9456,
+   "curves": 3
+  },
+  {
+   "file": "15007233980000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9085,
+   "curves": 3
+  },
+  {
+   "file": "15007234020000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9255,
+   "curves": 3
+  },
+  {
+   "file": "15007234040000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9610,
+   "curves": 3
+  },
+  {
+   "file": "15007234050000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9648,
+   "curves": 3
+  },
+  {
+   "file": "15007234060000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10247,
+   "curves": 3
+  },
+  {
+   "file": "15007234100000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9326,
+   "curves": 3
+  },
+  {
+   "file": "15007234110000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10455,
+   "curves": 3
+  },
+  {
+   "file": "15007234120000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9282,
+   "curves": 3
+  },
+  {
+   "file": "15007234130000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9772,
+   "curves": 3
+  },
+  {
+   "file": "15007234150000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9532,
+   "curves": 3
+  },
+  {
+   "file": "15007234160000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8425,
+   "curves": 3
+  },
+  {
+   "file": "15007234170000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9898,
+   "curves": 3
+  },
+  {
+   "file": "15007234230000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9508,
+   "curves": 3
+  },
+  {
+   "file": "15007234250000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10293,
+   "curves": 3
+  },
+  {
+   "file": "15007234310000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10299,
+   "curves": 3
+  },
+  {
+   "file": "15007234360000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10899,
+   "curves": 3
+  },
+  {
+   "file": "15007234380000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9692,
+   "curves": 3
+  },
+  {
+   "file": "15007234400000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10199,
+   "curves": 3
+  },
+  {
+   "file": "15007234410000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9984,
+   "curves": 3
+  },
+  {
+   "file": "15007234450000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8669,
+   "curves": 3
+  },
+  {
+   "file": "15007234470000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10275,
+   "curves": 3
+  },
+  {
+   "file": "15007234480000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10441,
+   "curves": 3
+  },
+  {
+   "file": "15007234490000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9591,
+   "curves": 3
+  },
+  {
+   "file": "15007234500000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9112,
+   "curves": 3
+  },
+  {
+   "file": "15007234520000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9955,
+   "curves": 3
+  },
+  {
+   "file": "15007234550000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9406,
+   "curves": 3
+  },
+  {
+   "file": "15007234560000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9841,
+   "curves": 3
+  },
+  {
+   "file": "15007234590000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10253,
+   "curves": 3
+  },
+  {
+   "file": "15007234610000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10437,
+   "curves": 3
+  },
+  {
+   "file": "15007234620000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10568,
+   "curves": 3
+  },
+  {
+   "file": "15007234640000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10501,
+   "curves": 3
+  },
+  {
+   "file": "15007234650000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10965,
+   "curves": 3
+  },
+  {
+   "file": "15007234660000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10223,
+   "curves": 3
+  },
+  {
+   "file": "15007234670000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9222,
+   "curves": 3
+  },
+  {
+   "file": "15007234690000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9953,
+   "curves": 3
+  },
+  {
+   "file": "15007234700000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10291,
+   "curves": 3
+  },
+  {
+   "file": "15007234710000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9786,
+   "curves": 3
+  },
+  {
+   "file": "15007234720000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10225,
+   "curves": 3
+  },
+  {
+   "file": "15007234730000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10209,
+   "curves": 3
+  },
+  {
+   "file": "15007234740000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8636,
+   "curves": 3
+  },
+  {
+   "file": "15007234750000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9745,
+   "curves": 3
+  },
+  {
+   "file": "15007234760000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11033,
+   "curves": 3
+  },
+  {
+   "file": "15007234770000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10985,
+   "curves": 3
+  },
+  {
+   "file": "15007234810000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10040,
+   "curves": 3
+  },
+  {
+   "file": "15007234820000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10195,
+   "curves": 3
+  },
+  {
+   "file": "15007234830000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10295,
+   "curves": 3
+  },
+  {
+   "file": "15007234880000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7135,
+   "curves": 3
+  },
+  {
+   "file": "15007234930000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9185,
+   "curves": 3
+  },
+  {
+   "file": "15007234950000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10523,
+   "curves": 3
+  },
+  {
+   "file": "15007234960000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11221,
+   "curves": 3
+  },
+  {
+   "file": "15007234970000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9822,
+   "curves": 3
+  },
+  {
+   "file": "15007234990000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9997,
+   "curves": 3
+  },
+  {
+   "file": "15007235000000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8436,
+   "curves": 3
+  },
+  {
+   "file": "15007235020000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9408,
+   "curves": 3
+  },
+  {
+   "file": "15007235050000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9731,
+   "curves": 3
+  },
+  {
+   "file": "15007235060000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10088,
+   "curves": 3
+  },
+  {
+   "file": "15007235070000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10012,
+   "curves": 3
+  },
+  {
+   "file": "15007235090000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9809,
+   "curves": 3
+  },
+  {
+   "file": "15007235150000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10709,
+   "curves": 3
+  },
+  {
+   "file": "15007235190000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10787,
+   "curves": 3
+  },
+  {
+   "file": "15007235200000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8427,
+   "curves": 3
+  },
+  {
+   "file": "15007235220000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9144,
+   "curves": 3
+  },
+  {
+   "file": "15007235230000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9227,
+   "curves": 3
+  },
+  {
+   "file": "15007235240000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10167,
+   "curves": 3
+  },
+  {
+   "file": "15007235250000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9177,
+   "curves": 3
+  },
+  {
+   "file": "15007235310000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9128,
+   "curves": 3
+  },
+  {
+   "file": "15007235380000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9562,
+   "curves": 3
+  },
+  {
+   "file": "15007235400000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10855,
+   "curves": 3
+  },
+  {
+   "file": "15007235410000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9301,
+   "curves": 3
+  },
+  {
+   "file": "15007235470000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9125,
+   "curves": 3
+  },
+  {
+   "file": "15007235480000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9331,
+   "curves": 3
+  },
+  {
+   "file": "15007235510000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9136,
+   "curves": 3
+  },
+  {
+   "file": "15007235520000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9257,
+   "curves": 3
+  },
+  {
+   "file": "15007235550000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9082,
+   "curves": 3
+  },
+  {
+   "file": "15007235610000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10693,
+   "curves": 3
+  },
+  {
+   "file": "15007235630000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9902,
+   "curves": 3
+  },
+  {
+   "file": "15007235700000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9462,
+   "curves": 3
+  },
+  {
+   "file": "15007235760000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10888,
+   "curves": 3
+  },
+  {
+   "file": "15007235790000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10740,
+   "curves": 3
+  },
+  {
+   "file": "15007235800000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10617,
+   "curves": 3
+  },
+  {
+   "file": "15007235850000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10102,
+   "curves": 3
+  },
+  {
+   "file": "15007235860000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11189,
+   "curves": 3
+  },
+  {
+   "file": "15007235920000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10284,
+   "curves": 3
+  },
+  {
+   "file": "15007235930000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10376,
+   "curves": 3
+  },
+  {
+   "file": "15007235940000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9647,
+   "curves": 3
+  },
+  {
+   "file": "15007235950000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9924,
+   "curves": 3
+  },
+  {
+   "file": "15007235970000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10397,
+   "curves": 3
+  },
+  {
+   "file": "15007235990000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10347,
+   "curves": 3
+  },
+  {
+   "file": "15007236000000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9442,
+   "curves": 3
+  },
+  {
+   "file": "15007236020000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9448,
+   "curves": 3
+  },
+  {
+   "file": "15007236030000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10797,
+   "curves": 3
+  },
+  {
+   "file": "15007236040000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10601,
+   "curves": 3
+  },
+  {
+   "file": "15007236050000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9248,
+   "curves": 3
+  },
+  {
+   "file": "15007236080000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9349,
+   "curves": 3
+  },
+  {
+   "file": "15007236100000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10550,
+   "curves": 3
+  },
+  {
+   "file": "15007236120000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10465,
+   "curves": 3
+  },
+  {
+   "file": "15007236210000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10366,
+   "curves": 3
+  },
+  {
+   "file": "15007236220000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9792,
+   "curves": 3
+  },
+  {
+   "file": "15007236260000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10373,
+   "curves": 3
+  },
+  {
+   "file": "15007236270000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10315,
+   "curves": 3
+  },
+  {
+   "file": "15007236280000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9556,
+   "curves": 3
+  },
+  {
+   "file": "15007236290000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9368,
+   "curves": 3
+  },
+  {
+   "file": "15007236310000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10280,
+   "curves": 3
+  },
+  {
+   "file": "15007236320000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11040,
+   "curves": 3
+  },
+  {
+   "file": "15007236330000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10984,
+   "curves": 3
+  },
+  {
+   "file": "15007236350000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8768,
+   "curves": 3
+  },
+  {
+   "file": "15007236400000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10262,
+   "curves": 3
+  },
+  {
+   "file": "15007236410000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9666,
+   "curves": 3
+  },
+  {
+   "file": "15007236420000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10969,
+   "curves": 3
+  },
+  {
+   "file": "15007236430000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9587,
+   "curves": 3
+  },
+  {
+   "file": "15007236440000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9692,
+   "curves": 3
+  },
+  {
+   "file": "15007236460000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10858,
+   "curves": 3
+  },
+  {
+   "file": "15007236480000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9267,
+   "curves": 3
+  },
+  {
+   "file": "15007236500000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9286,
+   "curves": 3
+  },
+  {
+   "file": "15007236510000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11421,
+   "curves": 3
+  },
+  {
+   "file": "15007236530000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10495,
+   "curves": 3
+  },
+  {
+   "file": "15007236550000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10977,
+   "curves": 3
+  },
+  {
+   "file": "15007236560000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10314,
+   "curves": 3
+  },
+  {
+   "file": "15007236590000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10181,
+   "curves": 3
+  },
+  {
+   "file": "15007236600000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10487,
+   "curves": 3
+  },
+  {
+   "file": "15007236610000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8338,
+   "curves": 3
+  },
+  {
+   "file": "15007236640000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9432,
+   "curves": 3
+  },
+  {
+   "file": "15007236660000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10495,
+   "curves": 3
+  },
+  {
+   "file": "15007236670000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10453,
+   "curves": 3
+  },
+  {
+   "file": "15007236680000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10362,
+   "curves": 3
+  },
+  {
+   "file": "15007236710000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8851,
+   "curves": 3
+  },
+  {
+   "file": "15007236720000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8935,
+   "curves": 3
+  },
+  {
+   "file": "15007236730000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9064,
+   "curves": 3
+  },
+  {
+   "file": "15007236740000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8990,
+   "curves": 3
+  },
+  {
+   "file": "15007236750000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8196,
+   "curves": 3
+  },
+  {
+   "file": "15007236770000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10293,
+   "curves": 3
+  },
+  {
+   "file": "15007236790000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9598,
+   "curves": 3
+  },
+  {
+   "file": "15007236800000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10241,
+   "curves": 3
+  },
+  {
+   "file": "15007236810000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10373,
+   "curves": 3
+  },
+  {
+   "file": "15007236820000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9210,
+   "curves": 3
+  },
+  {
+   "file": "15007236830000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9668,
+   "curves": 3
+  },
+  {
+   "file": "15007236840000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9302,
+   "curves": 3
+  },
+  {
+   "file": "15007236850000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11804,
+   "curves": 3
+  },
+  {
+   "file": "15007236860000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10274,
+   "curves": 3
+  },
+  {
+   "file": "15007236870000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10265,
+   "curves": 3
+  },
+  {
+   "file": "15007236950000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10582,
+   "curves": 3
+  },
+  {
+   "file": "15007236960000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9948,
+   "curves": 3
+  },
+  {
+   "file": "15007236970000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10796,
+   "curves": 3
+  },
+  {
+   "file": "15007236980000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10182,
+   "curves": 3
+  },
+  {
+   "file": "15007237030000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9272,
+   "curves": 3
+  },
+  {
+   "file": "15007237050000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9114,
+   "curves": 3
+  },
+  {
+   "file": "15007237060000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10257,
+   "curves": 3
+  },
+  {
+   "file": "15007237070000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10629,
+   "curves": 3
+  },
+  {
+   "file": "15007237080000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10205,
+   "curves": 3
+  },
+  {
+   "file": "15007237090000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9231,
+   "curves": 3
+  },
+  {
+   "file": "15007237100000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10459,
+   "curves": 3
+  },
+  {
+   "file": "15007237110000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9688,
+   "curves": 3
+  },
+  {
+   "file": "15007237120000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9072,
+   "curves": 3
+  },
+  {
+   "file": "15007237130000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9562,
+   "curves": 3
+  },
+  {
+   "file": "15007237140000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10965,
+   "curves": 3
+  },
+  {
+   "file": "15007237150000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10125,
+   "curves": 3
+  },
+  {
+   "file": "15007237170000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9891,
+   "curves": 3
+  },
+  {
+   "file": "15007237200000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11041,
+   "curves": 3
+  },
+  {
+   "file": "15007237230000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11063,
+   "curves": 3
+  },
+  {
+   "file": "15007237260000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8901,
+   "curves": 3
+  },
+  {
+   "file": "15007237270000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10659,
+   "curves": 3
+  },
+  {
+   "file": "15007237280000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10697,
+   "curves": 3
+  },
+  {
+   "file": "15007237290000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11086,
+   "curves": 3
+  },
+  {
+   "file": "15007237300000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9226,
+   "curves": 3
+  },
+  {
+   "file": "15007237310000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9641,
+   "curves": 2
+  },
+  {
+   "file": "15007237330000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 6017,
+   "curves": 3
+  },
+  {
+   "file": "15007237340000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5134,
+   "curves": 3
+  },
+  {
+   "file": "15007237360000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8687,
+   "curves": 3
+  },
+  {
+   "file": "15007237390000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10751,
+   "curves": 3
+  },
+  {
+   "file": "15007237410000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10392,
+   "curves": 3
+  },
+  {
+   "file": "15007237420000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10441,
+   "curves": 3
+  },
+  {
+   "file": "15007237430000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9420,
+   "curves": 3
+  },
+  {
+   "file": "15007237470000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8927,
+   "curves": 3
+  },
+  {
+   "file": "15007237490000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11109,
+   "curves": 3
+  },
+  {
+   "file": "15007237500000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11127,
+   "curves": 3
+  },
+  {
+   "file": "15007237510000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10452,
+   "curves": 3
+  },
+  {
+   "file": "15007237520000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9850,
+   "curves": 3
+  },
+  {
+   "file": "15007237530000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10133,
+   "curves": 3
+  },
+  {
+   "file": "15007237550000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11219,
+   "curves": 3
+  },
+  {
+   "file": "15007237570000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9947,
+   "curves": 3
+  },
+  {
+   "file": "15007237590000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10106,
+   "curves": 3
+  },
+  {
+   "file": "15007237600000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10151,
+   "curves": 3
+  },
+  {
+   "file": "15007237630000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9655,
+   "curves": 3
+  },
+  {
+   "file": "15007237640000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9667,
+   "curves": 3
+  },
+  {
+   "file": "15007237710000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10253,
+   "curves": 3
+  },
+  {
+   "file": "15007237720000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9420,
+   "curves": 3
+  },
+  {
+   "file": "15007237760000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10225,
+   "curves": 3
+  },
+  {
+   "file": "15007237770000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10213,
+   "curves": 3
+  },
+  {
+   "file": "15007237790000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9776,
+   "curves": 3
+  },
+  {
+   "file": "15007237810000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9942,
+   "curves": 3
+  },
+  {
+   "file": "15007237840000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10852,
+   "curves": 3
+  },
+  {
+   "file": "15007237850000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10324,
+   "curves": 3
+  },
+  {
+   "file": "15007237860000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10392,
+   "curves": 3
+  },
+  {
+   "file": "15007237880000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9975,
+   "curves": 3
+  },
+  {
+   "file": "15007237940000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9292,
+   "curves": 3
+  },
+  {
+   "file": "15007237950000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10468,
+   "curves": 3
+  },
+  {
+   "file": "15007237970000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8852,
+   "curves": 3
+  },
+  {
+   "file": "15007237980000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9384,
+   "curves": 3
+  },
+  {
+   "file": "15007238030000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9722,
+   "curves": 3
+  },
+  {
+   "file": "15007238060000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9801,
+   "curves": 3
+  },
+  {
+   "file": "15007238070000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9812,
+   "curves": 3
+  },
+  {
+   "file": "15007238080000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10052,
+   "curves": 3
+  },
+  {
+   "file": "15007238090000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10228,
+   "curves": 3
+  },
+  {
+   "file": "15007238100000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10062,
+   "curves": 3
+  },
+  {
+   "file": "15007238110000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9171,
+   "curves": 3
+  },
+  {
+   "file": "15007238120000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11235,
+   "curves": 3
+  },
+  {
+   "file": "15007238130000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8360,
+   "curves": 3
+  },
+  {
+   "file": "15007238150000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 4173,
+   "curves": 3
+  },
+  {
+   "file": "15007238190000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8942,
+   "curves": 3
+  },
+  {
+   "file": "15007238220000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9926,
+   "curves": 3
+  },
+  {
+   "file": "15007238230000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9830,
+   "curves": 3
+  },
+  {
+   "file": "15007238240000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9232,
+   "curves": 3
+  },
+  {
+   "file": "15007238250000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9088,
+   "curves": 3
+  },
+  {
+   "file": "15007238270000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9900,
+   "curves": 3
+  },
+  {
+   "file": "15007238280000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8702,
+   "curves": 3
+  },
+  {
+   "file": "15007238290000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9768,
+   "curves": 3
+  },
+  {
+   "file": "15007238320000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9631,
+   "curves": 3
+  },
+  {
+   "file": "15007238330000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10592,
+   "curves": 3
+  },
+  {
+   "file": "15007238340000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9772,
+   "curves": 3
+  },
+  {
+   "file": "15007238350000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5497,
+   "curves": 2
+  },
+  {
+   "file": "15007238360000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 4993,
+   "curves": 2
+  },
+  {
+   "file": "15007238370000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9816,
+   "curves": 3
+  },
+  {
+   "file": "15007238380000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9372,
+   "curves": 3
+  },
+  {
+   "file": "15007238450000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9642,
+   "curves": 3
+  },
+  {
+   "file": "15007238460000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9527,
+   "curves": 3
+  },
+  {
+   "file": "15007238480000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9562,
+   "curves": 3
+  },
+  {
+   "file": "15007238490000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9691,
+   "curves": 3
+  },
+  {
+   "file": "15007238510000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8592,
+   "curves": 3
+  },
+  {
+   "file": "15007238570000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9801,
+   "curves": 3
+  },
+  {
+   "file": "15007238580000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9311,
+   "curves": 3
+  },
+  {
+   "file": "15007238640000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9582,
+   "curves": 3
+  },
+  {
+   "file": "15007238650000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8302,
+   "curves": 3
+  },
+  {
+   "file": "15007238670000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9591,
+   "curves": 3
+  },
+  {
+   "file": "15007238680000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11120,
+   "curves": 3
+  },
+  {
+   "file": "15007238690000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9283,
+   "curves": 3
+  },
+  {
+   "file": "15007238700000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11129,
+   "curves": 3
+  },
+  {
+   "file": "15007238720000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10297,
+   "curves": 3
+  },
+  {
+   "file": "15007238730000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10191,
+   "curves": 3
+  },
+  {
+   "file": "15007238740000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9646,
+   "curves": 3
+  },
+  {
+   "file": "15007238750000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9640,
+   "curves": 3
+  },
+  {
+   "file": "15007238780000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8543,
+   "curves": 3
+  },
+  {
+   "file": "15007238790000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9728,
+   "curves": 3
+  },
+  {
+   "file": "15007238800000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8992,
+   "curves": 3
+  },
+  {
+   "file": "15007238810000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9757,
+   "curves": 2
+  },
+  {
+   "file": "15007238890000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9689,
+   "curves": 2
+  },
+  {
+   "file": "15007238910000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10601,
+   "curves": 3
+  },
+  {
+   "file": "15007238960000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8852,
+   "curves": 3
+  },
+  {
+   "file": "15007239000000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9422,
+   "curves": 3
+  },
+  {
+   "file": "15007239010000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10357,
+   "curves": 3
+  },
+  {
+   "file": "15007239030000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10286,
+   "curves": 3
+  },
+  {
+   "file": "15007239050000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9531,
+   "curves": 3
+  },
+  {
+   "file": "15007239060000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9454,
+   "curves": 3
+  },
+  {
+   "file": "15007239070000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9432,
+   "curves": 3
+  },
+  {
+   "file": "15007239110000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9112,
+   "curves": 3
+  },
+  {
+   "file": "15007239140000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9724,
+   "curves": 3
+  },
+  {
+   "file": "15007239160000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9755,
+   "curves": 3
+  },
+  {
+   "file": "15007239170000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11195,
+   "curves": 3
+  },
+  {
+   "file": "15007239220000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8916,
+   "curves": 3
+  },
+  {
+   "file": "15007239310100.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 17035,
+   "curves": 2
+  },
+  {
+   "file": "15007239320000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9432,
+   "curves": 3
+  },
+  {
+   "file": "15007239330000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9712,
+   "curves": 3
+  },
+  {
+   "file": "15007239370000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9342,
+   "curves": 3
+  },
+  {
+   "file": "15007239380000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10961,
+   "curves": 3
+  },
+  {
+   "file": "15007239400000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10120,
+   "curves": 3
+  },
+  {
+   "file": "15007239410000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10114,
+   "curves": 3
+  },
+  {
+   "file": "15007239440000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9264,
+   "curves": 3
+  },
+  {
+   "file": "15007239450000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9401,
+   "curves": 3
+  },
+  {
+   "file": "15007239470000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9332,
+   "curves": 3
+  },
+  {
+   "file": "15007239490100.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10594,
+   "curves": 2
+  },
+  {
+   "file": "15007239510000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8960,
+   "curves": 3
+  },
+  {
+   "file": "15007239540000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9074,
+   "curves": 3
+  },
+  {
+   "file": "15007239580000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9452,
+   "curves": 3
+  },
+  {
+   "file": "15007239600000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10068,
+   "curves": 3
+  },
+  {
+   "file": "15007239620000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9582,
+   "curves": 3
+  },
+  {
+   "file": "15007239700000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18165,
+   "curves": 3
+  },
+  {
+   "file": "15007239720000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8552,
+   "curves": 3
+  },
+  {
+   "file": "15007239750000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8902,
+   "curves": 3
+  },
+  {
+   "file": "15007239760000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9435,
+   "curves": 3
+  },
+  {
+   "file": "15007239770000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9681,
+   "curves": 3
+  },
+  {
+   "file": "15007239800000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18206,
+   "curves": 3
+  },
+  {
+   "file": "15007239810000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8792,
+   "curves": 3
+  },
+  {
+   "file": "15007239820000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9401,
+   "curves": 3
+  },
+  {
+   "file": "15007239860000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8462,
+   "curves": 3
+  },
+  {
+   "file": "15007239870000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18094,
+   "curves": 3
+  },
+  {
+   "file": "15007239880000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18128,
+   "curves": 3
+  },
+  {
+   "file": "15007239890000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9631,
+   "curves": 3
+  },
+  {
+   "file": "15007239900000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9689,
+   "curves": 3
+  },
+  {
+   "file": "15007239910000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9076,
+   "curves": 3
+  },
+  {
+   "file": "15007239930000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9580,
+   "curves": 3
+  },
+  {
+   "file": "15007239950000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9553,
+   "curves": 3
+  },
+  {
+   "file": "15007240030000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9996,
+   "curves": 3
+  },
+  {
+   "file": "15007240040000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9817,
+   "curves": 3
+  },
+  {
+   "file": "15007240060000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9862,
+   "curves": 3
+  },
+  {
+   "file": "15007240080000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18144,
+   "curves": 3
+  },
+  {
+   "file": "15007240090000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10252,
+   "curves": 3
+  },
+  {
+   "file": "15007240120101.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5460,
+   "curves": 2
+  },
+  {
+   "file": "15007240150000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9562,
+   "curves": 3
+  },
+  {
+   "file": "15007240170000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 2561,
+   "curves": 2
+  },
+  {
+   "file": "15007240180000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9115,
+   "curves": 3
+  },
+  {
+   "file": "15007240200000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9069,
+   "curves": 3
+  },
+  {
+   "file": "15007240210000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9761,
+   "curves": 3
+  },
+  {
+   "file": "15007240240000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9590,
+   "curves": 3
+  },
+  {
+   "file": "15007240250000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18153,
+   "curves": 3
+  },
+  {
+   "file": "15007240260000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10195,
+   "curves": 3
+  },
+  {
+   "file": "15007240270000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10201,
+   "curves": 3
+  },
+  {
+   "file": "15007240290000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8728,
+   "curves": 3
+  },
+  {
+   "file": "15007240300000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 17014,
+   "curves": 3
+  },
+  {
+   "file": "15007240310000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8722,
+   "curves": 3
+  },
+  {
+   "file": "15007240320000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10181,
+   "curves": 3
+  },
+  {
+   "file": "15007240330000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 16986,
+   "curves": 3
+  },
+  {
+   "file": "15007240370000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18818,
+   "curves": 3
+  },
+  {
+   "file": "15007240380000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10171,
+   "curves": 3
+  },
+  {
+   "file": "15007240390000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9481,
+   "curves": 3
+  },
+  {
+   "file": "15007240430000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10290,
+   "curves": 3
+  },
+  {
+   "file": "15007240440000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18322,
+   "curves": 3
+  },
+  {
+   "file": "15007240460000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10993,
+   "curves": 3
+  },
+  {
+   "file": "15007240510000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9222,
+   "curves": 3
+  },
+  {
+   "file": "15007240520000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9076,
+   "curves": 3
+  },
+  {
+   "file": "15007240530000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8922,
+   "curves": 3
+  },
+  {
+   "file": "15007240550000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11068,
+   "curves": 3
+  },
+  {
+   "file": "15007240560000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9651,
+   "curves": 3
+  },
+  {
+   "file": "15007240590000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8872,
+   "curves": 3
+  },
+  {
+   "file": "15007240610000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 52968,
+   "curves": 3
+  },
+  {
+   "file": "15007240650000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10916,
+   "curves": 3
+  },
+  {
+   "file": "15007240670000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10979,
+   "curves": 3
+  },
+  {
+   "file": "15007240700000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9140,
+   "curves": 3
+  },
+  {
+   "file": "15007240710000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9469,
+   "curves": 2
+  },
+  {
+   "file": "15007240770000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9710,
+   "curves": 3
+  },
+  {
+   "file": "15007240800000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10352,
+   "curves": 3
+  },
+  {
+   "file": "15007240810000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10268,
+   "curves": 3
+  },
+  {
+   "file": "15007240830000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8840,
+   "curves": 3
+  },
+  {
+   "file": "15007240840000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8421,
+   "curves": 2
+  },
+  {
+   "file": "15007240850000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8546,
+   "curves": 2
+  },
+  {
+   "file": "15007240860000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9727,
+   "curves": 3
+  },
+  {
+   "file": "15007240890000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9350,
+   "curves": 3
+  },
+  {
+   "file": "15007240920000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10787,
+   "curves": 3
+  },
+  {
+   "file": "15007240930000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18092,
+   "curves": 3
+  },
+  {
+   "file": "15007240940000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18576,
+   "curves": 3
+  },
+  {
+   "file": "15007240960000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9503,
+   "curves": 3
+  },
+  {
+   "file": "15007240970000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8898,
+   "curves": 3
+  },
+  {
+   "file": "15007240980000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18290,
+   "curves": 3
+  },
+  {
+   "file": "15007241000000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8432,
+   "curves": 3
+  },
+  {
+   "file": "15007241030000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9792,
+   "curves": 3
+  },
+  {
+   "file": "15007241040000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9342,
+   "curves": 3
+  },
+  {
+   "file": "15007241060000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 17920,
+   "curves": 3
+  },
+  {
+   "file": "15007241070000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8666,
+   "curves": 3
+  },
+  {
+   "file": "15007241080000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 16974,
+   "curves": 3
+  },
+  {
+   "file": "15007241090000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11141,
+   "curves": 3
+  },
+  {
+   "file": "15007241100000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11059,
+   "curves": 3
+  },
+  {
+   "file": "15007241160000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9100,
+   "curves": 3
+  },
+  {
+   "file": "15007241180000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18468,
+   "curves": 3
+  },
+  {
+   "file": "15007241210000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9698,
+   "curves": 3
+  },
+  {
+   "file": "15007241220000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10352,
+   "curves": 2
+  },
+  {
+   "file": "15007241230000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9802,
+   "curves": 3
+  },
+  {
+   "file": "15007241240000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11061,
+   "curves": 3
+  },
+  {
+   "file": "15007241250000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10619,
+   "curves": 3
+  },
+  {
+   "file": "15007241260000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 17621,
+   "curves": 3
+  },
+  {
+   "file": "15007241270000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10657,
+   "curves": 3
+  },
+  {
+   "file": "15007241280000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10936,
+   "curves": 3
+  },
+  {
+   "file": "15007241290000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11026,
+   "curves": 3
+  },
+  {
+   "file": "15007241310000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11111,
+   "curves": 3
+  },
+  {
+   "file": "15007241320000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11223,
+   "curves": 3
+  },
+  {
+   "file": "15007241340000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 17536,
+   "curves": 3
+  },
+  {
+   "file": "15007241350000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8720,
+   "curves": 3
+  },
+  {
+   "file": "15007241360000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8892,
+   "curves": 3
+  },
+  {
+   "file": "15007241370000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9540,
+   "curves": 3
+  },
+  {
+   "file": "15007241380000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8322,
+   "curves": 3
+  },
+  {
+   "file": "15007241390000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9562,
+   "curves": 3
+  },
+  {
+   "file": "15007241400000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9722,
+   "curves": 3
+  },
+  {
+   "file": "15007241420000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9223,
+   "curves": 3
+  },
+  {
+   "file": "15007241470000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9863,
+   "curves": 3
+  },
+  {
+   "file": "15007241480000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8622,
+   "curves": 3
+  },
+  {
+   "file": "15007241520000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11143,
+   "curves": 3
+  },
+  {
+   "file": "15007241530000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18605,
+   "curves": 3
+  },
+  {
+   "file": "15007241540000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 19336,
+   "curves": 3
+  },
+  {
+   "file": "15007241560000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9652,
+   "curves": 3
+  },
+  {
+   "file": "15007241570000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8522,
+   "curves": 3
+  },
+  {
+   "file": "15007241650000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9613,
+   "curves": 3
+  },
+  {
+   "file": "15007241660000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9222,
+   "curves": 3
+  },
+  {
+   "file": "15007241670000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9322,
+   "curves": 3
+  },
+  {
+   "file": "15007241680000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9950,
+   "curves": 3
+  },
+  {
+   "file": "15007241710000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10436,
+   "curves": 3
+  },
+  {
+   "file": "15007241720000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8812,
+   "curves": 3
+  },
+  {
+   "file": "15007241750000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8684,
+   "curves": 3
+  },
+  {
+   "file": "15007241760000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8522,
+   "curves": 3
+  },
+  {
+   "file": "15007241790000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18614,
+   "curves": 3
+  },
+  {
+   "file": "15007241810000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8572,
+   "curves": 3
+  },
+  {
+   "file": "15007241840000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18821,
+   "curves": 3
+  },
+  {
+   "file": "15007241850000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9332,
+   "curves": 3
+  },
+  {
+   "file": "15007241860000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9131,
+   "curves": 3
+  },
+  {
+   "file": "15007241880100.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7070,
+   "curves": 2
+  },
+  {
+   "file": "15007241900000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9448,
+   "curves": 3
+  },
+  {
+   "file": "15007241910000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9865,
+   "curves": 3
+  },
+  {
+   "file": "15007241920000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9831,
+   "curves": 3
+  },
+  {
+   "file": "15007241940000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8312,
+   "curves": 3
+  },
+  {
+   "file": "15007241950000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10102,
+   "curves": 3
+  },
+  {
+   "file": "15007241970000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8442,
+   "curves": 3
+  },
+  {
+   "file": "15007241980000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8522,
+   "curves": 3
+  },
+  {
+   "file": "15007241990000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8752,
+   "curves": 3
+  },
+  {
+   "file": "15007242000000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9772,
+   "curves": 3
+  },
+  {
+   "file": "15007242010000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8566,
+   "curves": 3
+  },
+  {
+   "file": "15007242030000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8962,
+   "curves": 3
+  },
+  {
+   "file": "15007242040000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 17799,
+   "curves": 3
+  },
+  {
+   "file": "15007242070000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10268,
+   "curves": 3
+  },
+  {
+   "file": "15007242090000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8654,
+   "curves": 3
+  },
+  {
+   "file": "15007242130000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10462,
+   "curves": 3
+  },
+  {
+   "file": "15007242140000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10269,
+   "curves": 3
+  },
+  {
+   "file": "15007242150000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9072,
+   "curves": 3
+  },
+  {
+   "file": "15007242170000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10837,
+   "curves": 3
+  },
+  {
+   "file": "15007242180000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10726,
+   "curves": 3
+  },
+  {
+   "file": "15007242210100.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7137,
+   "curves": 2
+  },
+  {
+   "file": "15007242220000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8894,
+   "curves": 3
+  },
+  {
+   "file": "15007242270000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9658,
+   "curves": 3
+  },
+  {
+   "file": "15007242280100.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 6290,
+   "curves": 2
+  },
+  {
+   "file": "15007242290100.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5745,
+   "curves": 2
+  },
+  {
+   "file": "15007242310000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9630,
+   "curves": 2
+  },
+  {
+   "file": "15007242320000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9555,
+   "curves": 3
+  },
+  {
+   "file": "15007242330000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9574,
+   "curves": 3
+  },
+  {
+   "file": "15007242340000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 17697,
+   "curves": 3
+  },
+  {
+   "file": "15007242350000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18742,
+   "curves": 3
+  },
+  {
+   "file": "15007242370000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8432,
+   "curves": 3
+  },
+  {
+   "file": "15007242380000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8392,
+   "curves": 3
+  },
+  {
+   "file": "15007242390000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10874,
+   "curves": 3
+  },
+  {
+   "file": "15007242410100.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5869,
+   "curves": 2
+  },
+  {
+   "file": "15007242420100.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 6263,
+   "curves": 2
+  },
+  {
+   "file": "15007242430000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 17258,
+   "curves": 3
+  },
+  {
+   "file": "15007242440000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10789,
+   "curves": 3
+  },
+  {
+   "file": "15007242480100.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 5781,
+   "curves": 2
+  },
+  {
+   "file": "15007242500000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10132,
+   "curves": 3
+  },
+  {
+   "file": "15007242510000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 12372,
+   "curves": 3
+  },
+  {
+   "file": "15007242520000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10152,
+   "curves": 3
+  },
+  {
+   "file": "15007242530000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9317,
+   "curves": 3
+  },
+  {
+   "file": "15007242590000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10180,
+   "curves": 3
+  },
+  {
+   "file": "15007242600000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10147,
+   "curves": 3
+  },
+  {
+   "file": "15007242610000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 41251,
+   "curves": 3
+  },
+  {
+   "file": "15007242630000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9512,
+   "curves": 2
+  },
+  {
+   "file": "15007242650000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18030,
+   "curves": 3
+  },
+  {
+   "file": "15007242660000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18210,
+   "curves": 3
+  },
+  {
+   "file": "15007242670000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 17578,
+   "curves": 3
+  },
+  {
+   "file": "15007242680000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10627,
+   "curves": 3
+  },
+  {
+   "file": "15007242690000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18639,
+   "curves": 3
+  },
+  {
+   "file": "15007242720000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18540,
+   "curves": 3
+  },
+  {
+   "file": "15007242730000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18329,
+   "curves": 3
+  },
+  {
+   "file": "15007242750000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18401,
+   "curves": 3
+  },
+  {
+   "file": "15007242760000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9362,
+   "curves": 3
+  },
+  {
+   "file": "15007242770000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8807,
+   "curves": 3
+  },
+  {
+   "file": "15007242780000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18524,
+   "curves": 3
+  },
+  {
+   "file": "15007242800000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18579,
+   "curves": 3
+  },
+  {
+   "file": "15007242820000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9274,
+   "curves": 3
+  },
+  {
+   "file": "15007242860000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18078,
+   "curves": 3
+  },
+  {
+   "file": "15007242870000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18463,
+   "curves": 3
+  },
+  {
+   "file": "15007242920000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18634,
+   "curves": 3
+  },
+  {
+   "file": "15007242940000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18364,
+   "curves": 3
+  },
+  {
+   "file": "15007242970000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18372,
+   "curves": 3
+  },
+  {
+   "file": "15007242980000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 18880,
+   "curves": 3
+  },
+  {
+   "file": "15007242990000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 17799,
+   "curves": 3
+  },
+  {
+   "file": "15007243020000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9341,
+   "curves": 3
+  },
+  {
+   "file": "15007243030000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9192,
+   "curves": 3
+  },
+  {
+   "file": "15007243040000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9262,
+   "curves": 3
+  },
+  {
+   "file": "15007243070000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9282,
+   "curves": 3
+  },
+  {
+   "file": "15007243080000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 19087,
+   "curves": 3
+  },
+  {
+   "file": "15007243100000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 19086,
+   "curves": 3
+  },
+  {
+   "file": "15007243110000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9381,
+   "curves": 3
+  },
+  {
+   "file": "15007243120000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8705,
+   "curves": 3
+  },
+  {
+   "file": "15007243220100.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10301,
+   "curves": 2
+  },
+  {
+   "file": "15007243240000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9912,
+   "curves": 3
+  },
+  {
+   "file": "15007243270000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9822,
+   "curves": 3
+  },
+  {
+   "file": "15007243310000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9452,
+   "curves": 3
+  },
+  {
+   "file": "15007243340000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11213,
+   "curves": 3
+  },
+  {
+   "file": "15007243360000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9788,
+   "curves": 3
+  },
+  {
+   "file": "15007243420000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10634,
+   "curves": 3
+  },
+  {
+   "file": "15007243450000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9566,
+   "curves": 3
+  },
+  {
+   "file": "15007243510000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9528,
+   "curves": 3
+  },
+  {
+   "file": "15007243520000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9695,
+   "curves": 3
+  },
+  {
+   "file": "15007243530000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7905,
+   "curves": 3
+  },
+  {
+   "file": "15007243540000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10616,
+   "curves": 3
+  },
+  {
+   "file": "15007243550000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9267,
+   "curves": 3
+  },
+  {
+   "file": "15007243570000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9649,
+   "curves": 2
+  },
+  {
+   "file": "15007243670000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9366,
+   "curves": 3
+  },
+  {
+   "file": "15007243680000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10261,
+   "curves": 3
+  },
+  {
+   "file": "15007243690000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7975,
+   "curves": 3
+  },
+  {
+   "file": "15007243730000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7554,
+   "curves": 3
+  },
+  {
+   "file": "15007243750000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 4524,
+   "curves": 3
+  },
+  {
+   "file": "15007243760000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10189,
+   "curves": 3
+  },
+  {
+   "file": "15007243780000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9777,
+   "curves": 3
+  },
+  {
+   "file": "15007243790000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9421,
+   "curves": 3
+  },
+  {
+   "file": "15007243800000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10477,
+   "curves": 3
+  },
+  {
+   "file": "15007243830000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9221,
+   "curves": 3
+  },
+  {
+   "file": "15007243840000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9557,
+   "curves": 3
+  },
+  {
+   "file": "15007243850000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9115,
+   "curves": 3
+  },
+  {
+   "file": "15007243860000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9273,
+   "curves": 3
+  },
+  {
+   "file": "15007243870000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9121,
+   "curves": 3
+  },
+  {
+   "file": "15007243880000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9161,
+   "curves": 3
+  },
+  {
+   "file": "15007243890000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9341,
+   "curves": 3
+  },
+  {
+   "file": "15007243900000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9201,
+   "curves": 3
+  },
+  {
+   "file": "15007243920000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9474,
+   "curves": 3
+  },
+  {
+   "file": "15007243930000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9536,
+   "curves": 3
+  },
+  {
+   "file": "15007243940000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9081,
+   "curves": 3
+  },
+  {
+   "file": "15007243950000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 10095,
+   "curves": 3
+  },
+  {
+   "file": "15007243960000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9181,
+   "curves": 3
+  },
+  {
+   "file": "15007243970000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9281,
+   "curves": 3
+  },
+  {
+   "file": "15007243980000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9161,
+   "curves": 3
+  },
+  {
+   "file": "15007243990000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9043,
+   "curves": 3
+  },
+  {
+   "file": "15007244000000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9181,
+   "curves": 3
+  },
+  {
+   "file": "15007244030000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9205,
+   "curves": 3
+  },
+  {
+   "file": "15007244070000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9562,
+   "curves": 3
+  },
+  {
+   "file": "15007244110000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9075,
+   "curves": 3
+  },
+  {
+   "file": "15007244140000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9201,
+   "curves": 3
+  },
+  {
+   "file": "15007244150000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9221,
+   "curves": 3
+  },
+  {
+   "file": "15007244160000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9341,
+   "curves": 3
+  },
+  {
+   "file": "15007244180000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11059,
+   "curves": 3
+  },
+  {
+   "file": "15007244190000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11162,
+   "curves": 3
+  },
+  {
+   "file": "15007244210000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9217,
+   "curves": 3
+  },
+  {
+   "file": "15007244220000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9091,
+   "curves": 3
+  },
+  {
+   "file": "15007244230000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9765,
+   "curves": 3
+  },
+  {
+   "file": "15007244240000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9485,
+   "curves": 3
+  },
+  {
+   "file": "15007244250000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9185,
+   "curves": 3
+  },
+  {
+   "file": "15007244260000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 11029,
+   "curves": 3
+  },
+  {
+   "file": "15007244270000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9253,
+   "curves": 3
+  },
+  {
+   "file": "15007244280000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9221,
+   "curves": 3
+  },
+  {
+   "file": "15007244290000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9137,
+   "curves": 3
+  },
+  {
+   "file": "15007244300000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9201,
+   "curves": 3
+  },
+  {
+   "file": "15007244310000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9527,
+   "curves": 3
+  },
+  {
+   "file": "15007244350000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9661,
+   "curves": 3
+  },
+  {
+   "file": "15007244400000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9631,
+   "curves": 3
+  },
+  {
+   "file": "15007244420000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9161,
+   "curves": 3
+  },
+  {
+   "file": "15007244440000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9213,
+   "curves": 3
+  },
+  {
+   "file": "15007244480000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9161,
+   "curves": 3
+  },
+  {
+   "file": "15007244520000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9261,
+   "curves": 3
+  },
+  {
+   "file": "15007244560000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9004,
+   "curves": 3
+  },
+  {
+   "file": "15007244590000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9341,
+   "curves": 3
+  },
+  {
+   "file": "15007244620000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9954,
+   "curves": 3
+  },
+  {
+   "file": "15007244640000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9011,
+   "curves": 3
+  },
+  {
+   "file": "15007244680000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9317,
+   "curves": 3
+  },
+  {
+   "file": "15007244700000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9131,
+   "curves": 3
+  },
+  {
+   "file": "15007244720000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 8997,
+   "curves": 3
+  },
+  {
+   "file": "15007244740000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7665,
+   "curves": 3
+  },
+  {
+   "file": "15007244770000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9061,
+   "curves": 3
+  },
+  {
+   "file": "15007244780000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7661,
+   "curves": 3
+  },
+  {
+   "file": "15007244810000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 9131,
+   "curves": 3
+  },
+  {
+   "file": "15007244830000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 6951,
+   "curves": 3
+  },
+  {
+   "file": "15007244980000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7751,
+   "curves": 3
+  },
+  {
+   "file": "15007244990000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7761,
+   "curves": 3
+  },
+  {
+   "file": "15007245050000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7633,
+   "curves": 3
+  },
+  {
+   "file": "15007245060000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7831,
+   "curves": 3
+  },
+  {
+   "file": "15007245120000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7821,
+   "curves": 3
+  },
+  {
+   "file": "15007245130000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 7753,
+   "curves": 3
+  },
+  {
+   "file": "15007303720000.las",
+   "synthetic": false,
+   "status": "PASS",
+   "detail": [],
+   "rows": 121,
+   "curves": 3
+  }
+ ],
+ "pass": 708,
+ "warn": 0,
+ "fail": 0,
+ "both_fail": 0
+}

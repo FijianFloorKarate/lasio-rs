@@ -1,0 +1,162 @@
+{
+ "env": {
+  "date": "2026-12-22 20:54:44 -0600",
+  "os": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "cpu": "AMD Ryzen 9 5900HS with Radeon Graphics",
+  "logical_cores": 16,
+  "ram_gb": 15.4,
+  "python": "3.15.2",
+  "python_exe": "C:\\Users\\prest\\Claude Code Folders\\lasio-rs-bench-2026-12-22\\.venv-bench\\Scripts\\python.exe",
+  "lasio": "0.34",
+  "numpy": "2.5.5",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "rust_bin": "target\\release\\examples\\lasio_bench.exe",
+  "git_commit": "e76cd194c3b8b8f304ba07450a94462cc48e03cd",
+  "git_dirty": true,
+  "power_plan_raw": "Power Scheme GUID: 64a64f24-65b9-4b56-befd-5ec1eaced9b3  (Silent)",
+  "power_plan": "Silent",
+  "power_status": {
+   "PowerLineStatus": 1,
+   "BatteryChargeStatus": 9,
+   "BatteryLifePercent": 0.75
+  },
+  "battery": {
+   "BatteryStatus": 2,
+   "EstimatedChargeRemaining": 75
+  }
+ },
+ "kansas": {
+  "requested_dir_tail": "kgs-kansas/cleaned",
+  "total_found": 708,
+  "header_skipped": [],
+  "candidates": 708,
+  "lasio_parsed": 708,
+  "lasio_rs_parsed": 708,
+  "lasio_failed": [],
+  "lasio_rs_failed": [],
+  "parsed_by_both": 708,
+  "check": {
+   "pass": 708,
+   "warn": 0,
+   "fail": 0,
+   "both_fail": 0
+  },
+  "mismatch_excluded": [],
+  "timed_files": 708,
+  "timed_bytes": 207503769
+ },
+ "memory": [
+  {
+   "label": "baseline: tiny sample.las",
+   "file": "tests/examples/sample.las",
+   "lasio": {
+    "peak_bytes": [
+     35069952,
+     34914304,
+     35053568
+    ],
+    "median_mb": 33.4296875,
+    "processes_first_run": [
+     {
+      "exe": "python.exe",
+      "peak_mb": 4.6
+     },
+     {
+      "exe": "python.exe",
+      "peak_mb": 33.4
+     }
+    ]
+   },
+   "lasio-rs": {
+    "peak_bytes": [
+     7458816,
+     7593984,
+     7442432
+    ],
+    "median_mb": 7.11328125,
+    "processes_first_run": [
+     {
+      "exe": "lasio_bench.exe",
+      "peak_mb": 7.1
+     }
+    ]
+   },
+   "ratio": 4.699615595826469
+  },
+  {
+   "label": "read synthetic 100 MB",
+   "file": "benchmarks/data/synth_100mb.las",
+   "lasio": {
+    "peak_bytes": [
+     1086263296,
+     1086238720,
+     1087311872
+    ],
+    "median_mb": 1035.94140625,
+    "processes_first_run": [
+     {
+      "exe": "python.exe",
+      "peak_mb": 4.6
+     },
+     {
+      "exe": "python.exe",
+      "peak_mb": 1035.9
+     }
+    ]
+   },
+   "lasio-rs": {
+    "peak_bytes": [
+     543305728,
+     543268864,
+     543297536
+    ],
+    "median_mb": 518.12890625,
+    "processes_first_run": [
+     {
+      "exe": "lasio_bench.exe",
+      "peak_mb": 518.1
+     }
+    ]
+   },
+   "ratio": 1.9993893290913065
+  },
+  {
+   "label": "read Kansas (708 files, one pass; files are freed one by one)",
+   "file": null,
+   "lasio": {
+    "peak_bytes": [
+     64974848,
+     63954944,
+     65540096
+    ],
+    "median_mb": 61.96484375,
+    "processes_first_run": [
+     {
+      "exe": "python.exe",
+      "peak_mb": 4.6
+     },
+     {
+      "exe": "python.exe",
+      "peak_mb": 62.0
+     }
+    ]
+   },
+   "lasio-rs": {
+    "peak_bytes": [
+     19922944,
+     19582976,
+     19947520
+    ],
+    "median_mb": 19.0,
+    "processes_first_run": [
+     {
+      "exe": "lasio_bench.exe",
+      "peak_mb": 19.0
+     }
+    ]
+   },
+   "ratio": 3.261307565789474
+  }
+ ]
+}
