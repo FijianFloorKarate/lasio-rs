@@ -512,7 +512,7 @@ def scenario_errors(tmpdir):
         f.write(b"LASF" + bytes(range(256)) * 4)
     cases["LiDAR LASF file"] = p
     p = os.path.join(tmpdir, "notlas.las")
-    with open(p, "w") as f:
+    with open(p, "w", encoding="utf-8") as f:
         f.write("hello\nthis is not a LAS file\n")
     cases["text without sections"] = p
     p = os.path.join(tmpdir, "garbage.las")
@@ -520,12 +520,12 @@ def scenario_errors(tmpdir):
         f.write(bytes((i * 37) % 256 for i in range(5000)))
     cases["binary garbage"] = p
     p = os.path.join(tmpdir, "badheader.las")
-    with open(p, "w") as f:
+    with open(p, "w", encoding="utf-8") as f:
         f.write("~V\nVERS. 2.0 : v\nWRAP. NO : w\n~W\nSTRT.M 1 : start\nthis line has no period\n"
                 "~C\nDEPT.M : depth\nGR.API : gr\n~A\n1 2\n2 3\n")
     cases["bad header line (default options)"] = p
     p = os.path.join(tmpdir, "baddata.las")
-    with open(p, "w") as f:
+    with open(p, "w", encoding="utf-8") as f:
         f.write("~V\nVERS. 2.0 : v\nWRAP. NO : w\n~W\nSTRT.M 1 : start\n"
                 "~C\nDEPT.M : depth\nGR.API : gr\n~A\n1 2 3\n2 3\n")
     cases["ragged data"] = p
@@ -665,7 +665,7 @@ def main(argv=None):
     report = run(args.paths, synthetic=not args.no_synthetic, errors=not args.no_errors, quiet=args.quiet)
     tot = print_report(report)
     if args.json:
-        with open(args.json, "w") as f:
+        with open(args.json, "w", encoding="utf-8") as f:
             json.dump(report, f, indent=1, default=str)
     return 1 if tot["fail"] else 0
 

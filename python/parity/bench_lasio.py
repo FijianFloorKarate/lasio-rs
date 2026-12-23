@@ -134,7 +134,7 @@ def main(argv=None):
         print("speed-up lasio_rs vs lasio: read x{:.1f}, write x{:.1f}, import x{:.1f}".format(
             a["read_s"] / b["read_s"], a["write_s"] / b["write_s"], a["import_s"] / b["import_s"]))
     if args.json:
-        with open(args.json, "w") as f:
+        with open(args.json, "w", encoding="utf-8") as f:
             json.dump(results, f, indent=1)
     return 0
 

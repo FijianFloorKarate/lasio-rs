@@ -68,7 +68,7 @@ def test_read_pathlib_path(lasio):
 
 
 def test_read_stringio_and_closes_it(lasio):
-    with open(SAMPLE) as f:
+    with open(SAMPLE, encoding="utf-8") as f:
         text = f.read()
     sa, sb = io.StringIO(text), io.StringIO(text)
     a = lasio.read(sa, ignore_header_errors=True)
@@ -81,7 +81,7 @@ def test_read_stringio_and_closes_it(lasio):
 
 
 def test_read_text_content(lasio):
-    with open(SAMPLE) as f:
+    with open(SAMPLE, encoding="utf-8") as f:
         text = f.read()
     a = lasio.read(text)
     b = lasio_rs.read(text)
@@ -198,8 +198,11 @@ def test_write_stringio_identical(lasio, version):
     "open_kwargs",
     [
         {"encoding": "ascii", "errors": "replace", "newline": "\n"},
-        {"newline": ""},
-        {},
+        # No newline translation, then the platform default (\r\n on Windows).
+        # The encoding is explicit so the test does not depend on the locale
+        # (cp1252 on Windows before Python 3.15 cannot encode U+2551 here).
+        {"encoding": "utf-8", "newline": ""},
+        {"encoding": "utf-8"},
     ],
 )
 def test_write_real_files_identical(lasio, tmp_path, open_kwargs):
@@ -337,7 +340,7 @@ def test_api_uwi_kept_as_strings():
 def test_header_error(lasio, tmp_path):
     p = tmp_path / "bad.las"
     p.write_text("~V\nVERS. 2.0 : v\nWRAP. NO : w\n~W\nSTRT.M 1 : start\nno period here\n"
-                 "~C\nDEPT.M : depth\n~A\n1\n2\n")
+                 "~C\nDEPT.M : depth\n~A\n1\n2\n", encoding="utf-8")
     with pytest.raises(lasio_rs.exceptions.LASHeaderError):
         lasio_rs.read(str(p))
     with pytest.raises(lasio.exceptions.LASHeaderError):
@@ -350,7 +353,7 @@ def test_unreadable_inputs(tmp_path):
     with pytest.raises(FileNotFoundError):
         lasio_rs.read(str(tmp_path / "missing.las"))
     p = tmp_path / "x.las"
-    p.write_text("no\nsections\n")
+    p.write_text("no\nsections\n", encoding="utf-8")
     with pytest.raises(KeyError):
         lasio_rs.read(str(p))
     p.write_bytes(b"LASF" + b"\0" * 300)
@@ -360,7 +363,7 @@ def test_unreadable_inputs(tmp_path):
 
 def test_ragged_data_valueerror(lasio, tmp_path):
     p = tmp_path / "ragged.las"
-    p.write_text("~V\nVERS. 2.0 : v\nWRAP. NO : w\n~C\nDEPT.M : d\nGR.API : g\n~A\n1 2 3\n2 3\n")
+    p.write_text("~V\nVERS. 2.0 : v\nWRAP. NO : w\n~C\nDEPT.M : d\nGR.API : g\n~A\n1 2 3\n2 3\n", encoding="utf-8")
     with pytest.raises(ValueError):
         lasio.read(str(p))
     with pytest.raises(ValueError):
