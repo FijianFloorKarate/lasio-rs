@@ -8,7 +8,6 @@ license = "MIT"
 repository = "https://github.com/FijianFloorKarate/lasio-rs"
 readme = "README.md"
 documentation = "https://docs.rs/lasio-rs"
-homepage = "https://github.com/FijianFloorKarate/lasio-rs"
 keywords = ["las", "well-log", "geophysics", "petroleum", "lasio"]
 categories = ["parser-implementations", "science"]
 exclude = ["/lasio-upstream", "/scratch", "/.venv-ref", "/rustup-init.exe", "/REPORT.md"]
