@@ -109,6 +109,23 @@ and exits 1 if there is one.
 Results with lasio 0.34, numpy 2.5.5, pandas 3.1.2 and Python 3.13 on
 `tests/examples` plus `tests/fixtures` (137 files): 976 cases and 309,412
 field checks, **0 mismatches**. 18 cases are "lasio-err" (see below).
+A second run on 708 real Kansas Geological Survey LAS files (207.5 MB) gave
+4,973 cases, 1,452,967 checks and 0 mismatches.
+
+Speed on Linux x86_64 with Python 3.13 (`bench_lasio.py`, median total time;
+the machine had other load at the time):
+
+| file set | lib | read s | read MB/s | write s | write MB/s | import s |
+|---|---|---|---|---|---|---|
+| tests/examples (103 files, 9.1 MB) | lasio | 1.080 | 8.4 | 1.166 | 8.0 | 0.131 |
+| | lasio_rs | 0.212 | 42.7 | 0.219 | 42.7 | 0.068 |
+| Kansas (708 files, 207.5 MB) | lasio | 52.13 | 4.0 | 34.67 | 6.7 | 0.092 |
+| | lasio_rs | 3.35 | 61.9 | 5.74 | 40.1 | 0.080 |
+
+On the Kansas set lasio_rs reads 15.6x and writes 6.0x faster than lasio. Part
+of the remaining read time is `chardet`, which is called exactly as lasio
+calls it. Part of the write time is lasio's own pre-write logic in Python
+(deepcopy of ~V, STRT/STOP/STEP update, `las.data` vstack).
 
 ## Known gaps and differences
 
